@@ -217,6 +217,8 @@ button {
   justify-self: end;
   display: inline-flex;
   align-items: center;
+  justify-content: center;
+  text-align: center;
   gap: 0.4rem;
   min-height: 2.75rem;
   padding: 0 1.15rem;
@@ -267,7 +269,7 @@ button {
   display: flex;
   min-height: 100vh;
   min-height: 100svh;
-  overflow: hidden;
+  overflow: visible;
   background: var(--color-bg);
 }
 
@@ -277,22 +279,27 @@ button {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 62% 28%;
+  object-position: 72% 0%;
 }
 
 .hero__shade {
   position: absolute;
   inset: 0;
-  background: linear-gradient(
-    180deg,
-    var(--color-bg) 0%,
-    var(--color-bg) 16%,
-    color-mix(in srgb, var(--color-bg) 46%, transparent) 32%,
-    var(--bg-clear) 50%,
-    var(--bg-clear) 56%,
-    color-mix(in srgb, var(--color-bg) 48%, transparent) 76%,
-    var(--color-bg) 100%
-  );
+  background:
+    linear-gradient(
+      100deg,
+      var(--color-bg) 0%,
+      color-mix(in srgb, var(--color-bg) 70%, transparent) 16%,
+      color-mix(in srgb, var(--color-bg) 16%, transparent) 34%,
+      var(--bg-clear) 48%
+    ),
+    linear-gradient(
+      180deg,
+      var(--bg-clear) 0%,
+      var(--bg-clear) 58%,
+      color-mix(in srgb, var(--color-bg) 48%, transparent) 76%,
+      var(--color-bg) 100%
+    );
 }
 
 .hero__intro {
@@ -376,15 +383,18 @@ button {
 .btn-cta {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
   gap: 0.85rem;
   height: 48px;
-  padding: 6px 6px 6px 1.15rem;
+  padding: 0 1rem;
   border-radius: 8px;
   background: var(--color-gold);
   color: var(--color-bg);
   font-size: 1.02rem;
   font-weight: 700;
   line-height: 1;
+  text-align: center;
   white-space: nowrap;
   transition: background-color 0.15s ease;
 }
@@ -403,7 +413,7 @@ button {
 
 .btn-cta--line {
   gap: 0.4rem;
-  padding: 0 0.95rem 0 1rem;
+  padding: 0 1rem;
   background: color-mix(in srgb, var(--color-bg) 62%, transparent);
   color: var(--color-text);
   border: 1px solid var(--color-gold);
@@ -443,9 +453,21 @@ button {
   stroke-width: 2.4;
 }
 
-@media (min-width: 1280px) {
+@media (min-width: 1100px) {
   .hero__actions {
-    flex-wrap: nowrap;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    align-items: stretch;
+    width: 100%;
+    gap: 12px;
+  }
+
+  .hero__actions .btn-cta {
+    width: 100%;
+    min-width: 0;
+    justify-content: center;
+    padding: 0 0.7rem;
+    font-size: 0.95rem;
   }
 }
 
@@ -774,15 +796,26 @@ button {
     flex: 0 0 auto;
   }
 
+  .hero__intro {
+    right: var(--gutter);
+    padding: 0.15rem 0 0.45rem;
+    background: linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--color-bg) 90%, transparent) 0%,
+      color-mix(in srgb, var(--color-bg) 76%, transparent) 68%,
+      color-mix(in srgb, var(--color-bg) 12%, transparent) 100%
+    );
+  }
+
   .hero__shade {
     inset: 0;
     background: linear-gradient(
       180deg,
       var(--color-bg) 0%,
-      var(--color-bg) 36%,
-      var(--bg-clear) 50%,
-      var(--bg-clear) 54%,
-      var(--color-bg) 66%,
+      color-mix(in srgb, var(--color-bg) 70%, transparent) var(--header-h),
+      var(--bg-clear) calc(var(--header-h) + 5.2rem),
+      var(--bg-clear) 62%,
+      var(--color-bg) 78%,
       var(--color-bg) 100%
     );
   }
@@ -794,14 +827,18 @@ button {
 
   .hero__photo {
     inset: auto;
-    top: calc(var(--header-h) + 9.5rem);
+    top: calc(var(--header-h) + 4.6rem);
     left: 0;
     width: 100%;
-    height: 44.5%;
+    height: 50%;
     max-width: 100%;
     object-fit: cover;
-    object-position: center;
+    object-position: 74% 6%;
     transform: none;
+  }
+
+  .about__cta {
+    width: 100%;
   }
 }
 
@@ -949,6 +986,10 @@ button {
 }
 
 .directions__tab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
   height: 40px;
   padding: 0 0.9rem;
   border: 1px solid var(--bronze-50);
@@ -957,6 +998,7 @@ button {
   color: var(--color-text-muted);
   font-size: 0.92rem;
   font-weight: 700;
+  text-align: center;
   cursor: pointer;
 }
 
@@ -1170,6 +1212,24 @@ button {
   .directions__grid {
     grid-template-columns: 1fr 1fr;
   }
+
+  .directions__aside .btn-cta {
+    width: 100%;
+  }
+
+  .directions__tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: stretch;
+  }
+
+  .directions__tab {
+    width: 100%;
+    height: auto;
+    min-height: 44px;
+    padding: 0.45rem 0.6rem;
+    white-space: normal;
+  }
 }
 
 .gyms {
@@ -1355,6 +1415,10 @@ button {
 }
 
 .gyms__tab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
   height: 40px;
   padding: 0 0.85rem;
   border: 1px solid var(--bronze-50);
@@ -1363,6 +1427,7 @@ button {
   color: var(--color-text-muted);
   font-size: 0.88rem;
   font-weight: 700;
+  text-align: center;
   cursor: pointer;
 }
 
@@ -2129,10 +2194,17 @@ button {
 }
 
 .gyms__branch-actions {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 10px;
   margin-top: 1.1rem;
+}
+
+.gyms__branch-actions .btn-cta {
+  width: 100%;
+  min-height: 48px;
+  height: auto;
+  white-space: normal;
 }
 
 #listok-schedule-frame {
@@ -2340,9 +2412,9 @@ button {
 }
 
 .proof__scores {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: stretch;
   gap: 10px;
   margin-top: 1.15rem;
   padding: 1rem 1.1rem;
@@ -2352,16 +2424,21 @@ button {
 }
 
 .proof__badge {
-  display: inline-flex;
+  display: flex;
   align-items: center;
-  min-height: 44px;
-  padding: 0.4rem 0.9rem;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 100%;
+  height: 48px;
+  min-height: 48px;
+  padding: 0 0.9rem;
   border-radius: 8px;
   background: var(--color-gold);
   color: var(--color-bg);
   font-size: 1rem;
   font-weight: 800;
   line-height: 1.2;
+  text-align: center;
   white-space: normal;
 }
 
@@ -2375,62 +2452,6 @@ button {
   margin: 0;
   color: var(--color-text);
   line-height: 1.45;
-}
-
-.proof__stickers {
-  display: flex;
-  gap: 16px;
-  align-items: center;
-  background: transparent;
-}
-
-.sticker {
-  display: block;
-  width: 112px;
-  height: auto;
-  overflow: hidden;
-  background: transparent;
-  line-height: 0;
-  filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.55));
-  transition: transform 0.25s ease;
-}
-
-.sticker--yandex {
-  width: 104px;
-}
-
-.sticker--gis {
-  width: 118px;
-}
-
-.sticker:hover {
-  transform: translateY(-4px) scale(1.03);
-}
-
-.sticker svg {
-  display: block;
-  width: 100%;
-  height: auto;
-  background: transparent;
-  overflow: hidden;
-}
-
-.sticker__gleam {
-  fill: #fff;
-  opacity: 0.22;
-  pointer-events: none;
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: sticker-gleam 5s ease-in-out infinite;
-}
-
-@keyframes sticker-gleam {
-  0%, 68% {
-    transform: translateX(-80px);
-  }
-  100% {
-    transform: translateX(160px);
-  }
 }
 
 .proof__grid {
@@ -2527,9 +2548,11 @@ button {
   }
 
   .quickbar__btn {
-    display: inline-flex;
+    display: flex;
     align-items: center;
     justify-content: center;
+    box-sizing: border-box;
+    width: 100%;
     min-height: 46px;
     padding: 0 0.5rem;
     border: 1px solid var(--bronze-50);
@@ -2538,6 +2561,17 @@ button {
     color: var(--color-text);
     font-weight: 700;
     text-align: center;
+  }
+
+  body.is-scrolled .header {
+    position: fixed;
+    z-index: 40;
+    background: var(--color-bg);
+  }
+
+  body.is-scrolled .brand__mark-link {
+    z-index: 41;
+    background: var(--color-bg);
   }
 
   .quickbar__btn--gold {

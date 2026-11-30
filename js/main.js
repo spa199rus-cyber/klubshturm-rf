@@ -268,7 +268,9 @@
   var logo = document.querySelector(".brand__mark-link");
   if (logo) {
     var syncLogo = function () {
-      logo.classList.toggle("is-compact", window.scrollY > 80);
+      var scrolled = window.scrollY > 80;
+      logo.classList.toggle("is-compact", scrolled);
+      document.body.classList.toggle("is-scrolled", scrolled);
     };
     syncLogo();
     window.addEventListener("scroll", syncLogo, { passive: true });
