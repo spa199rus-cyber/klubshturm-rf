@@ -209,6 +209,26 @@ button {
   font-weight: 700;
 }
 
+@media (min-width: 981px) {
+  .nav a[href="#about"],
+  .nav a[href="#directions"],
+  .nav a[href="#prices"],
+  .nav a[href="#gyms"] {
+    color: #0B0B0E;
+  }
+
+  .nav a[href="#about"]:hover,
+  .nav a[href="#directions"]:hover,
+  .nav a[href="#prices"]:hover,
+  .nav a[href="#gyms"]:hover,
+  .nav a[href="#about"].is-active,
+  .nav a[href="#directions"].is-active,
+  .nav a[href="#prices"].is-active,
+  .nav a[href="#gyms"].is-active {
+    color: var(--color-gold);
+  }
+}
+
 .nav__call {
   display: none;
 }
@@ -798,26 +818,15 @@ button {
 
   .hero__intro {
     right: var(--gutter);
-    padding: 0.15rem 0 0.45rem;
-    background: linear-gradient(
-      180deg,
-      color-mix(in srgb, var(--color-bg) 90%, transparent) 0%,
-      color-mix(in srgb, var(--color-bg) 76%, transparent) 68%,
-      color-mix(in srgb, var(--color-bg) 12%, transparent) 100%
-    );
+    padding: 0;
+    background: none;
   }
 
   .hero__shade {
     inset: 0;
-    background: linear-gradient(
-      180deg,
-      var(--color-bg) 0%,
-      color-mix(in srgb, var(--color-bg) 70%, transparent) var(--header-h),
-      var(--bg-clear) calc(var(--header-h) + 5.2rem),
-      var(--bg-clear) 62%,
-      var(--color-bg) 78%,
-      var(--color-bg) 100%
-    );
+    background:
+      linear-gradient(to bottom, var(--color-bg) 0%, rgba(11, 11, 14, 0.72) 40%, rgba(11, 11, 14, 0) 100%) left calc(var(--header-h) + 4.6rem) / 100% 72px no-repeat,
+      linear-gradient(180deg, var(--bg-clear) 62%, var(--color-bg) 78%, var(--color-bg) 100%);
   }
 
   .brand__mark-link.is-compact {
@@ -1390,7 +1399,11 @@ button {
 }
 
 .gyms__card .btn-cta {
+  box-sizing: border-box;
+  width: 100%;
   margin-top: 0.35rem;
+  padding-right: 1rem;
+  padding-left: 1rem;
   border-style: solid;
   font: inherit;
   font-size: 1.02rem;
@@ -1409,17 +1422,19 @@ button {
 }
 
 .gyms__tabs {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 8px;
 }
 
 .gyms__tab {
-  display: inline-flex;
+  display: flex;
   align-items: center;
   justify-content: center;
   box-sizing: border-box;
-  height: 40px;
+  width: 100%;
+  height: 44px;
+  min-height: 44px;
   padding: 0 0.85rem;
   border: 1px solid var(--bronze-50);
   border-radius: 8px;
@@ -1542,6 +1557,10 @@ button {
 }
 
 @media (max-width: 768px) {
+  .gyms__tabs {
+    grid-template-columns: 1fr;
+  }
+
   .gyms__grid {
     grid-template-columns: 1fr;
   }
@@ -2094,6 +2113,10 @@ button {
 }
 
 .fit__option {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
   min-height: 72px;
   padding: 1rem 1.1rem;
   border: 1px solid var(--bronze-50);
@@ -2102,7 +2125,7 @@ button {
   color: var(--color-text);
   font-weight: 700;
   line-height: 1.35;
-  text-align: left;
+  text-align: center;
   cursor: pointer;
 }
 
@@ -2205,6 +2228,11 @@ button {
   min-height: 48px;
   height: auto;
   white-space: normal;
+}
+
+.gyms__branch-actions .btn-cta--line {
+  line-height: 1.38;
+  padding: 14px 16px;
 }
 
 #listok-schedule-frame {
