@@ -186,8 +186,28 @@
     });
   });
 
+  function bookingDisciplineFrom(opener) {
+    var named = opener.getAttribute("data-discipline");
+    if (named) {
+      return named;
+    }
+    if (opener.id === "discipline-modal-enroll" && disciplineTitle) {
+      return disciplineTitle.textContent.trim();
+    }
+    if (opener.classList.contains("fit__enroll")) {
+      var recommended = document.querySelector("[data-fit='disciplines']");
+      if (recommended && recommended.textContent.trim()) {
+        return recommended.textContent.trim();
+      }
+    }
+    return "";
+  }
+
   if (disciplineEnroll) {
     disciplineEnroll.addEventListener("click", function () {
+      if (typeof window.applyBookingPrefill === "function") {
+        window.applyBookingPrefill("", bookingDisciplineFrom(disciplineEnroll));
+      }
       if (typeof closeShturmModal === "function") {
         closeShturmModal("modal-discipline");
       }
@@ -203,6 +223,9 @@
       return;
     }
     event.preventDefault();
+    if (typeof window.applyBookingPrefill === "function") {
+      window.applyBookingPrefill(opener.getAttribute("data-hall") || "", bookingDisciplineFrom(opener));
+    }
     openShturmModal("modal-booking");
   });
 
