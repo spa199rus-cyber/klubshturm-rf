@@ -213,19 +213,34 @@ button {
   .nav a[href="#about"],
   .nav a[href="#directions"],
   .nav a[href="#prices"],
-  .nav a[href="#gyms"] {
-    color: #0B0B0E;
+  .nav a[href="#gyms"],
+  .nav a[href="#contacts"] {
+    color: #000000;
   }
 
   .nav a[href="#about"]:hover,
   .nav a[href="#directions"]:hover,
   .nav a[href="#prices"]:hover,
   .nav a[href="#gyms"]:hover,
+  .nav a[href="#contacts"]:hover,
   .nav a[href="#about"].is-active,
   .nav a[href="#directions"].is-active,
   .nav a[href="#prices"].is-active,
-  .nav a[href="#gyms"].is-active {
+  .nav a[href="#gyms"].is-active,
+  .nav a[href="#contacts"].is-active {
     color: var(--color-gold);
+  }
+}
+
+@media (min-width: 768px) {
+  .nav a:not(.nav__call) {
+    color: #000000;
+  }
+}
+
+@media (max-width: 980px) {
+  .nav a:not(.nav__call) {
+    color: var(--color-text);
   }
 }
 
@@ -2018,8 +2033,21 @@ button {
   letter-spacing: 0;
 }
 
-.faq__item div {
-  padding: 0 1.15rem 1.15rem;
+details.faq__item > div {
+  display: grid;
+  grid-template-rows: 0fr;
+  padding: 0 1.15rem;
+  transition: grid-template-rows 0.35s ease, padding 0.35s ease;
+}
+
+details.faq__item[open] > div {
+  grid-template-rows: 1fr;
+  padding-bottom: 1.15rem;
+}
+
+.faq__item div > p {
+  overflow: hidden;
+  min-height: 0;
 }
 
 .faq__item p {
@@ -2688,9 +2716,14 @@ button {
 }
 
 .trainers__more {
+  width: 100%;
+  height: auto;
+  min-height: 48px;
   margin-top: 0.9rem;
-  height: 40px;
+  padding: 14px 16px;
   font-size: 0.92rem;
+  line-height: 1.38;
+  white-space: normal;
 }
 
 .faq__more-btn {
@@ -2721,4 +2754,11 @@ button {
 
 .fit__coach-img {
   filter: contrast(1.08) saturate(0.82) brightness(0.95) drop-shadow(0 12px 24px rgba(0, 0, 0, 0.65));
+}
+
+@media (min-width: 768px) {
+  .header__cta {
+    color: #000000;
+    border-color: #000000;
+  }
 }
