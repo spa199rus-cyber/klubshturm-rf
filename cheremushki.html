@@ -54,6 +54,23 @@
   ]
 }
   </script>
+<!-- Yandex.Metrika counter -->
+<script type="text/javascript">
+    (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+    m[i].l=1*new Date();
+    for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+    k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
+    (window, document, "script", "https://mc.yandex.ru/metrika/tag.js", "ym");
+
+    ym(114814443, "init", {
+        clickmap:true,
+        trackLinks:true,
+        accurateTrackBounce:true,
+        webvisor:true
+    });
+</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/114814443" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+<!-- /Yandex.Metrika counter -->
 </head>
 <body>
   <a class="brand__mark-link" href="#top" aria-label="Наверх">
@@ -680,6 +697,39 @@
   }
   window.applyBookingPrefill = applyBookingPrefill;
 
+  var SHTURM_TG_TOKEN = '';
+  var SHTURM_TG_CHAT_ID = '';
+
+  function shturmEscapeHtml(value) {
+    return String(value || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+
+  function shturmLeadBanner(hall) {
+    var value = String(hall || '').toLowerCase();
+    if (value.indexOf('беляево') !== -1) return 'images/leads/lead-belyaevo.png';
+    if (value.indexOf('бутово') !== -1) return 'images/leads/lead-butovo.png';
+    if (value.indexOf('чертаново') !== -1 || value.indexOf('азов') !== -1) return 'images/leads/lead-azovskaya.png';
+    if (value.indexOf('черём') !== -1 || value.indexOf('черемуш') !== -1 || value.indexOf('вавилов') !== -1) return 'images/leads/lead-vavilova.png';
+    var path = (location.pathname || '').toLowerCase();
+    if (path.indexOf('belyaevo') !== -1) return 'images/leads/lead-belyaevo.png';
+    if (path.indexOf('butovo') !== -1) return 'images/leads/lead-butovo.png';
+    if (path.indexOf('chertanovo') !== -1) return 'images/leads/lead-azovskaya.png';
+    if (path.indexOf('cheremushki') !== -1) return 'images/leads/lead-vavilova.png';
+    return 'images/leads/lead-default.png';
+  }
+
+  function shturmLeadSource() {
+    var utm = '';
+    try {
+      utm = new URLSearchParams(window.location.search).get('utm_source') || '';
+    } catch (err) {
+      utm = '';
+    }
+    if (utm) return utm;
+    if (document.referrer) return document.referrer;
+    return 'Прямой заход';
+  }
+
   function handleShturmBooking(e) {
     e.preventDefault();
     var form = e.target;
@@ -700,33 +750,74 @@
     }
     button.disabled = true;
     button.textContent = 'Отправляем...';
+    var name = nameInput ? nameInput.value.trim() : '';
+    var hall = hallInput ? hallInput.value : '';
     var discipline = disciplineInput && disciplineInput.value.trim() ? disciplineInput.value.trim() : 'Не указано';
-    fetch('https://script.google.com/macros/s/AKfycbxkHyTQLs2PBpwtbnprfuhysb-bvoYjk2rDFlD_6ahPc5-485R5_C-7QH5Mojy4gSgL/exec', {
-      method: 'POST',
-      mode: 'no-cors',
-      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify({
-        hall: hallInput ? hallInput.value : '',
-        name: nameInput ? nameInput.value.trim() : '',
-        phone: phone,
-        discipline: discipline,
-        source: 'клубштурм.рф'
-      })
-    }).then(function () {
+    var bannerUrl = shturmLeadBanner(hall);
+    var caption = [
+      '<b>Имя:</b> ' + shturmEscapeHtml(name),
+      '<b>Телефон:</b> ' + shturmEscapeHtml(phone),
+      '<b>Зал:</b> ' + shturmEscapeHtml(hall),
+      '<b>Направление:</b> ' + shturmEscapeHtml(discipline),
+      '',
+      '🌐 Сайт: клубштурм.рф (страница: ' + shturmEscapeHtml(document.title) + ')',
+      '📊 Источник: ' + shturmEscapeHtml(shturmLeadSource())
+    ].join('\n');
+
+    function restoreButton() {
+      button.disabled = false;
+      button.innerHTML = button.getAttribute('data-label');
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    function showSuccess() {
       if (box) {
         box.style.display = 'block';
         box.textContent = 'Заявка принята! Администратор скоро свяжется с вами';
       }
       form.reset();
-      button.disabled = false;
-      button.innerHTML = button.getAttribute('data-label');
-      if (window.lucide) window.lucide.createIcons();
+      restoreButton();
       if (typeof window.trackGoal === 'function') window.trackGoal('form_submit');
-    }).catch(function () {
-      button.disabled = false;
-      button.innerHTML = button.getAttribute('data-label');
-      if (window.lucide) window.lucide.createIcons();
-    });
+      if (typeof ym === 'function') ym(114814443, 'reachGoal', 'lead_form');
+    }
+
+    function sendPhoto(blob) {
+      var data = new FormData();
+      data.append('chat_id', SHTURM_TG_CHAT_ID);
+      data.append('photo', blob, 'lead.png');
+      data.append('caption', caption);
+      data.append('parse_mode', 'HTML');
+      return fetch('https://api.telegram.org/bot' + SHTURM_TG_TOKEN + '/sendPhoto', {
+        method: 'POST',
+        body: data
+      }).then(function (res) {
+        return res.json();
+      }).then(function (payload) {
+        if (!payload || payload.ok !== true) throw new Error('telegram');
+        showSuccess();
+      });
+    }
+
+    if (SHTURM_TG_TOKEN && SHTURM_TG_CHAT_ID) {
+      fetch(bannerUrl).then(function (res) {
+        if (!res.ok) throw new Error('banner');
+        return res.blob();
+      }).then(sendPhoto).catch(restoreButton);
+      return;
+    }
+
+    fetch('https://script.google.com/macros/s/AKfycbxkHyTQLs2PBpwtbnprfuhysb-bvoYjk2rDFlD_6ahPc5-485R5_C-7QH5Mojy4gSgL/exec', {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({
+        hall: hall,
+        name: name,
+        phone: phone,
+        discipline: discipline,
+        source: 'клубштурм.рф'
+      })
+    }).then(showSuccess).catch(restoreButton);
   }
   if (window.lucide) {
     window.lucide.createIcons();
