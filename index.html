@@ -219,88 +219,374 @@
 }
   </script>
   <script type="application/ld+json">
-[
-  {
-    "@context": "https://schema.org",
-    "@type": "SportsActivityLocation",
-    "name": "Клуб единоборств ШТУРМ — Беляево (взрослые и общие группы)",
-    "url": "https://клубштурм.рф/",
-    "telephone": "+7 (495) 181-11-85",
-    "priceRange": "1500–9000 RUB",
-    "openingHours": "Mo-Su 07:00-23:00",
-    "address": {
-      "@type": "PostalAddress",
-      "streetAddress": "ул. Миклухо-Маклая, д. 18, корп. 3",
-      "addressLocality": "Москва",
-      "addressCountry": "RU"
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SportsOrganization",
+      "@id": "https://xn--90ardftlfc7b.xn--p1ai/#organization",
+      "name": "Клуб единоборств «ШТУРМ»",
+      "url": "https://xn--90ardftlfc7b.xn--p1ai/",
+      "logo": "https://xn--90ardftlfc7b.xn--p1ai/assets/logo.jpg",
+      "image": "https://xn--90ardftlfc7b.xn--p1ai/assets/logo.jpg",
+      "telephone": "+7 (495) 181-11-85",
+      "email": "inform.fit@yandex.ru",
+      "sport": "Единоборства",
+      "sameAs": [
+        "https://t.me/shturm_team",
+        "https://vk.ru/fightclubsu"
+      ],
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Москва",
+        "addressCountry": "RU"
+      },
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "telephone": "+7 (495) 181-11-85",
+        "email": "inform.fit@yandex.ru",
+        "contactType": "customer service",
+        "areaServed": "Москва",
+        "availableLanguage": "Russian",
+        "hoursAvailable": {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": [
+            "https://schema.org/Monday",
+            "https://schema.org/Tuesday",
+            "https://schema.org/Wednesday",
+            "https://schema.org/Thursday",
+            "https://schema.org/Friday"
+          ],
+          "opens": "16:00",
+          "closes": "22:00",
+          "description": "Телефон администратора: Пн–Пт с 16:00 до 22:00"
+        }
+      },
+      "location": [
+        { "@id": "https://xn--90ardftlfc7b.xn--p1ai/#gym-belyaevo-adult" },
+        { "@id": "https://xn--90ardftlfc7b.xn--p1ai/#gym-belyaevo-kids" },
+        { "@id": "https://xn--90ardftlfc7b.xn--p1ai/#gym-cheremushki" },
+        { "@id": "https://xn--90ardftlfc7b.xn--p1ai/#gym-butovo" },
+        { "@id": "https://xn--90ardftlfc7b.xn--p1ai/#gym-chertanovo" }
+      ]
     },
-    "geo": { "@type": "GeoCoordinates", "latitude": 55.6435, "longitude": 37.5255 }
-  },
-  {
-    "@context": "https://schema.org",
-    "@type": "SportsActivityLocation",
-    "name": "Клуб единоборств ШТУРМ — Беляево (детские группы)",
-    "url": "https://клубштурм.рф/",
-    "telephone": "+7 (495) 181-11-85",
-    "priceRange": "1500–9000 RUB",
-    "openingHours": "Mo-Su 07:00-23:00",
-    "address": {
-      "@type": "PostalAddress",
-      "streetAddress": "ул. Профсоюзная, д. 112",
-      "addressLocality": "Москва",
-      "addressCountry": "RU"
+    {
+      "@type": "SportsActivityLocation",
+      "@id": "https://xn--90ardftlfc7b.xn--p1ai/#gym-belyaevo-adult",
+      "name": "Клуб единоборств «ШТУРМ» — Беляево (Коньково), взрослый зал",
+      "url": "https://xn--90ardftlfc7b.xn--p1ai/#gyms",
+      "parentOrganization": { "@id": "https://xn--90ardftlfc7b.xn--p1ai/#organization" },
+      "telephone": "+7 (495) 181-11-85",
+      "image": "https://xn--90ardftlfc7b.xn--p1ai/assets/logo.jpg",
+      "description": "Взрослый зал. Метро «Беляево», около 5 минут пешком.",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "ул. Миклухо-Маклая, д. 18, корп. 3 (-2 этаж)",
+        "addressLocality": "Москва",
+        "addressRegion": "Москва",
+        "addressCountry": "RU"
+      },
+      "openingHoursSpecification": {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": [
+          "https://schema.org/Monday",
+          "https://schema.org/Tuesday",
+          "https://schema.org/Wednesday",
+          "https://schema.org/Thursday",
+          "https://schema.org/Friday"
+        ],
+        "opens": "16:00",
+        "closes": "22:00",
+        "description": "Телефон администратора: Пн–Пт с 16:00 до 22:00"
+      },
+      "priceRange": "от 1500 RUB",
+      "makesOffer": [
+        {
+          "@type": "Offer",
+          "name": "Разовое занятие в группе",
+          "price": "1500",
+          "priceCurrency": "RUB"
+        },
+        {
+          "@type": "Offer",
+          "name": "Месячный абонемент в группу",
+          "price": "9000",
+          "priceCurrency": "RUB",
+          "priceSpecification": {
+            "@type": "PriceSpecification",
+            "minPrice": "9000",
+            "priceCurrency": "RUB",
+            "unitText": "месяц"
+          }
+        },
+        {
+          "@type": "Offer",
+          "name": "Персональная тренировка с тренером",
+          "price": "3500",
+          "priceCurrency": "RUB",
+          "priceSpecification": {
+            "@type": "PriceSpecification",
+            "minPrice": "3500",
+            "priceCurrency": "RUB",
+            "unitText": "занятие"
+          }
+        }
+      ]
     },
-    "geo": { "@type": "GeoCoordinates", "latitude": 55.6388, "longitude": 37.5236 }
-  },
-  {
-    "@context": "https://schema.org",
-    "@type": "SportsActivityLocation",
-    "name": "Клуб единоборств ШТУРМ — Черёмушки",
-    "url": "https://клубштурм.рф/",
-    "telephone": "+7 (495) 181-11-85",
-    "priceRange": "1500–9000 RUB",
-    "openingHours": "Mo-Su 07:00-23:00",
-    "address": {
-      "@type": "PostalAddress",
-      "streetAddress": "ул. Вавилова, д. 81, корп. 1",
-      "addressLocality": "Москва",
-      "addressCountry": "RU"
+    {
+      "@type": "SportsActivityLocation",
+      "@id": "https://xn--90ardftlfc7b.xn--p1ai/#gym-belyaevo-kids",
+      "name": "Клуб единоборств «ШТУРМ» — Беляево (Коньково), детский зал",
+      "url": "https://xn--90ardftlfc7b.xn--p1ai/#gyms",
+      "parentOrganization": { "@id": "https://xn--90ardftlfc7b.xn--p1ai/#organization" },
+      "telephone": "+7 (495) 181-11-85",
+      "image": "https://xn--90ardftlfc7b.xn--p1ai/assets/logo.jpg",
+      "description": "Отдельный детский зал. Метро «Беляево» или «Коньково».",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "ул. Профсоюзная, д. 112 (3 этаж)",
+        "addressLocality": "Москва",
+        "addressRegion": "Москва",
+        "addressCountry": "RU"
+      },
+      "openingHoursSpecification": {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": [
+          "https://schema.org/Monday",
+          "https://schema.org/Tuesday",
+          "https://schema.org/Wednesday",
+          "https://schema.org/Thursday",
+          "https://schema.org/Friday"
+        ],
+        "opens": "16:00",
+        "closes": "22:00",
+        "description": "Телефон администратора: Пн–Пт с 16:00 до 22:00"
+      },
+      "priceRange": "от 1500 RUB",
+      "makesOffer": [
+        {
+          "@type": "Offer",
+          "name": "Разовое занятие в группе",
+          "price": "1500",
+          "priceCurrency": "RUB"
+        },
+        {
+          "@type": "Offer",
+          "name": "Месячный абонемент в группу",
+          "price": "9000",
+          "priceCurrency": "RUB",
+          "priceSpecification": {
+            "@type": "PriceSpecification",
+            "minPrice": "9000",
+            "priceCurrency": "RUB",
+            "unitText": "месяц"
+          }
+        },
+        {
+          "@type": "Offer",
+          "name": "Персональная тренировка с тренером",
+          "price": "3500",
+          "priceCurrency": "RUB",
+          "priceSpecification": {
+            "@type": "PriceSpecification",
+            "minPrice": "3500",
+            "priceCurrency": "RUB",
+            "unitText": "занятие"
+          }
+        }
+      ]
     },
-    "geo": { "@type": "GeoCoordinates", "latitude": 55.6815, "longitude": 37.5529 }
-  },
-  {
-    "@context": "https://schema.org",
-    "@type": "SportsActivityLocation",
-    "name": "Клуб единоборств ШТУРМ — Южное Бутово",
-    "url": "https://клубштурм.рф/",
-    "telephone": "+7 (495) 181-11-85",
-    "priceRange": "1500–9000 RUB",
-    "openingHours": "Mo-Su 07:00-23:00",
-    "address": {
-      "@type": "PostalAddress",
-      "streetAddress": "ул. Скобелевская, д. 22",
-      "addressLocality": "Москва",
-      "addressCountry": "RU"
+    {
+      "@type": "SportsActivityLocation",
+      "@id": "https://xn--90ardftlfc7b.xn--p1ai/#gym-cheremushki",
+      "name": "Клуб единоборств «ШТУРМ» — Черёмушки (Ломоносовский)",
+      "url": "https://xn--90ardftlfc7b.xn--p1ai/#gyms",
+      "parentOrganization": { "@id": "https://xn--90ardftlfc7b.xn--p1ai/#organization" },
+      "telephone": "+7 (495) 181-11-85",
+      "image": "https://xn--90ardftlfc7b.xn--p1ai/assets/logo.jpg",
+      "description": "Общий зал. Метро «Профсоюзная», «Новые Черёмушки» или «Университет».",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "ул. Вавилова, д. 81, корп. 1 (1 этаж)",
+        "addressLocality": "Москва",
+        "addressRegion": "Москва",
+        "addressCountry": "RU"
+      },
+      "openingHoursSpecification": {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": [
+          "https://schema.org/Monday",
+          "https://schema.org/Tuesday",
+          "https://schema.org/Wednesday",
+          "https://schema.org/Thursday",
+          "https://schema.org/Friday"
+        ],
+        "opens": "16:00",
+        "closes": "22:00",
+        "description": "Телефон администратора: Пн–Пт с 16:00 до 22:00"
+      },
+      "priceRange": "от 1500 RUB",
+      "makesOffer": [
+        {
+          "@type": "Offer",
+          "name": "Разовое занятие в группе",
+          "price": "1500",
+          "priceCurrency": "RUB"
+        },
+        {
+          "@type": "Offer",
+          "name": "Месячный абонемент в группу",
+          "price": "9000",
+          "priceCurrency": "RUB",
+          "priceSpecification": {
+            "@type": "PriceSpecification",
+            "minPrice": "9000",
+            "priceCurrency": "RUB",
+            "unitText": "месяц"
+          }
+        },
+        {
+          "@type": "Offer",
+          "name": "Персональная тренировка с тренером",
+          "price": "3500",
+          "priceCurrency": "RUB",
+          "priceSpecification": {
+            "@type": "PriceSpecification",
+            "minPrice": "3500",
+            "priceCurrency": "RUB",
+            "unitText": "занятие"
+          }
+        }
+      ]
     },
-    "geo": { "@type": "GeoCoordinates", "latitude": 55.5482, "longitude": 37.5539 }
-  },
-  {
-    "@context": "https://schema.org",
-    "@type": "SportsActivityLocation",
-    "name": "Клуб единоборств ШТУРМ — Чертаново",
-    "url": "https://клубштурм.рф/",
-    "telephone": "+7 (495) 181-11-85",
-    "priceRange": "1500–9000 RUB",
-    "openingHours": "Mo-Su 07:00-23:00",
-    "address": {
-      "@type": "PostalAddress",
-      "streetAddress": "ул. Азовская, д. 32",
-      "addressLocality": "Москва",
-      "addressCountry": "RU"
+    {
+      "@type": "SportsActivityLocation",
+      "@id": "https://xn--90ardftlfc7b.xn--p1ai/#gym-butovo",
+      "name": "Клуб единоборств «ШТУРМ» — Южное Бутово",
+      "url": "https://xn--90ardftlfc7b.xn--p1ai/#gyms",
+      "parentOrganization": { "@id": "https://xn--90ardftlfc7b.xn--p1ai/#organization" },
+      "telephone": "+7 (495) 181-11-85",
+      "image": "https://xn--90ardftlfc7b.xn--p1ai/assets/logo.jpg",
+      "description": "Общий зал. Метро «Улица Скобелевская», около 300 метров пешком.",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "ул. Скобелевская, д. 22 (3 этаж)",
+        "addressLocality": "Москва",
+        "addressRegion": "Москва",
+        "addressCountry": "RU"
+      },
+      "openingHoursSpecification": {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": [
+          "https://schema.org/Monday",
+          "https://schema.org/Tuesday",
+          "https://schema.org/Wednesday",
+          "https://schema.org/Thursday",
+          "https://schema.org/Friday"
+        ],
+        "opens": "16:00",
+        "closes": "22:00",
+        "description": "Телефон администратора: Пн–Пт с 16:00 до 22:00"
+      },
+      "priceRange": "от 1500 RUB",
+      "makesOffer": [
+        {
+          "@type": "Offer",
+          "name": "Разовое занятие в группе",
+          "price": "1500",
+          "priceCurrency": "RUB"
+        },
+        {
+          "@type": "Offer",
+          "name": "Месячный абонемент в группу",
+          "price": "9000",
+          "priceCurrency": "RUB",
+          "priceSpecification": {
+            "@type": "PriceSpecification",
+            "minPrice": "9000",
+            "priceCurrency": "RUB",
+            "unitText": "месяц"
+          }
+        },
+        {
+          "@type": "Offer",
+          "name": "Персональная тренировка с тренером",
+          "price": "3500",
+          "priceCurrency": "RUB",
+          "priceSpecification": {
+            "@type": "PriceSpecification",
+            "minPrice": "3500",
+            "priceCurrency": "RUB",
+            "unitText": "занятие"
+          }
+        }
+      ]
     },
-    "geo": { "@type": "GeoCoordinates", "latitude": 55.6534, "longitude": 37.5968 }
-  }
-]
+    {
+      "@type": "SportsActivityLocation",
+      "@id": "https://xn--90ardftlfc7b.xn--p1ai/#gym-chertanovo",
+      "name": "Клуб единоборств «ШТУРМ» — Чертаново (Зюзино)",
+      "url": "https://xn--90ardftlfc7b.xn--p1ai/#gyms",
+      "parentOrganization": { "@id": "https://xn--90ardftlfc7b.xn--p1ai/#organization" },
+      "telephone": "+7 (495) 181-11-85",
+      "image": "https://xn--90ardftlfc7b.xn--p1ai/assets/logo.jpg",
+      "description": "Общий зал. Метро «Чертановская», «Севастопольская» или «Каховская».",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "ул. Азовская, д. 32 (4 этаж)",
+        "addressLocality": "Москва",
+        "addressRegion": "Москва",
+        "addressCountry": "RU"
+      },
+      "openingHoursSpecification": {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": [
+          "https://schema.org/Monday",
+          "https://schema.org/Tuesday",
+          "https://schema.org/Wednesday",
+          "https://schema.org/Thursday",
+          "https://schema.org/Friday"
+        ],
+        "opens": "16:00",
+        "closes": "22:00",
+        "description": "Телефон администратора: Пн–Пт с 16:00 до 22:00"
+      },
+      "priceRange": "от 1500 RUB",
+      "makesOffer": [
+        {
+          "@type": "Offer",
+          "name": "Разовое занятие в группе",
+          "price": "1500",
+          "priceCurrency": "RUB"
+        },
+        {
+          "@type": "Offer",
+          "name": "Месячный абонемент в группу",
+          "price": "9000",
+          "priceCurrency": "RUB",
+          "priceSpecification": {
+            "@type": "PriceSpecification",
+            "minPrice": "9000",
+            "priceCurrency": "RUB",
+            "unitText": "месяц"
+          }
+        },
+        {
+          "@type": "Offer",
+          "name": "Персональная тренировка с тренером",
+          "price": "3500",
+          "priceCurrency": "RUB",
+          "priceSpecification": {
+            "@type": "PriceSpecification",
+            "minPrice": "3500",
+            "priceCurrency": "RUB",
+            "unitText": "занятие"
+          }
+        }
+      ]
+    }
+  ]
+}
   </script>
 </head>
 <body>
