@@ -1,3 +1,4 @@
 User-agent: *
 Allow: /
-Sitemap: https://клубштурм.рф/sitemap.xml
+
+Sitemap: https://xn--90ardftlfc7b.xn--p1ai/sitemap.xml
