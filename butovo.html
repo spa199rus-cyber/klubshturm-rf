@@ -697,25 +697,21 @@
   }
   window.applyBookingPrefill = applyBookingPrefill;
 
-  var SHTURM_TG_TOKEN = '';
-  var SHTURM_TG_CHAT_ID = '';
-
-  function shturmEscapeHtml(value) {
-    return String(value || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-  }
-
   function shturmLeadBanner(hall) {
+    var file = 'lead-default.png';
     var value = String(hall || '').toLowerCase();
-    if (value.indexOf('беляево') !== -1) return 'images/leads/lead-belyaevo.png';
-    if (value.indexOf('бутово') !== -1) return 'images/leads/lead-butovo.png';
-    if (value.indexOf('чертаново') !== -1 || value.indexOf('азов') !== -1) return 'images/leads/lead-azovskaya.png';
-    if (value.indexOf('черём') !== -1 || value.indexOf('черемуш') !== -1 || value.indexOf('вавилов') !== -1) return 'images/leads/lead-vavilova.png';
-    var path = (location.pathname || '').toLowerCase();
-    if (path.indexOf('belyaevo') !== -1) return 'images/leads/lead-belyaevo.png';
-    if (path.indexOf('butovo') !== -1) return 'images/leads/lead-butovo.png';
-    if (path.indexOf('chertanovo') !== -1) return 'images/leads/lead-azovskaya.png';
-    if (path.indexOf('cheremushki') !== -1) return 'images/leads/lead-vavilova.png';
-    return 'images/leads/lead-default.png';
+    if (value.indexOf('беляево') !== -1) file = 'lead-belyaevo.png';
+    else if (value.indexOf('бутово') !== -1) file = 'lead-butovo.png';
+    else if (value.indexOf('чертаново') !== -1 || value.indexOf('азов') !== -1) file = 'lead-azovskaya.png';
+    else if (value.indexOf('черём') !== -1 || value.indexOf('черемуш') !== -1 || value.indexOf('вавилов') !== -1) file = 'lead-vavilova.png';
+    else {
+      var path = (location.pathname || '').toLowerCase();
+      if (path.indexOf('belyaevo') !== -1) file = 'lead-belyaevo.png';
+      else if (path.indexOf('butovo') !== -1) file = 'lead-butovo.png';
+      else if (path.indexOf('chertanovo') !== -1) file = 'lead-azovskaya.png';
+      else if (path.indexOf('cheremushki') !== -1) file = 'lead-vavilova.png';
+    }
+    return 'https://xn--90ardftlfc7b.xn--p1ai/images/leads/' + file;
   }
 
   function shturmLeadSource() {
@@ -754,14 +750,14 @@
     var hall = hallInput ? hallInput.value : '';
     var discipline = disciplineInput && disciplineInput.value.trim() ? disciplineInput.value.trim() : 'Не указано';
     var bannerUrl = shturmLeadBanner(hall);
-    var caption = [
-      '<b>Имя:</b> ' + shturmEscapeHtml(name),
-      '<b>Телефон:</b> ' + shturmEscapeHtml(phone),
-      '<b>Зал:</b> ' + shturmEscapeHtml(hall),
-      '<b>Направление:</b> ' + shturmEscapeHtml(discipline),
+    var message = [
+      'Имя: ' + name,
+      'Телефон: ' + phone,
+      'Зал: ' + hall,
+      'Направление: ' + discipline,
       '',
-      '🌐 Сайт: клубштурм.рф (страница: ' + shturmEscapeHtml(document.title) + ')',
-      '📊 Источник: ' + shturmEscapeHtml(shturmLeadSource())
+      '🌐 Сайт: клубштурм.рф (страница: ' + document.title + ')',
+      '📊 Источник: ' + shturmLeadSource()
     ].join('\n');
 
     function restoreButton() {
@@ -781,31 +777,6 @@
       if (typeof ym === 'function') ym(114814443, 'reachGoal', 'lead_form');
     }
 
-    function sendPhoto(blob) {
-      var data = new FormData();
-      data.append('chat_id', SHTURM_TG_CHAT_ID);
-      data.append('photo', blob, 'lead.png');
-      data.append('caption', caption);
-      data.append('parse_mode', 'HTML');
-      return fetch('https://api.telegram.org/bot' + SHTURM_TG_TOKEN + '/sendPhoto', {
-        method: 'POST',
-        body: data
-      }).then(function (res) {
-        return res.json();
-      }).then(function (payload) {
-        if (!payload || payload.ok !== true) throw new Error('telegram');
-        showSuccess();
-      });
-    }
-
-    if (SHTURM_TG_TOKEN && SHTURM_TG_CHAT_ID) {
-      fetch(bannerUrl).then(function (res) {
-        if (!res.ok) throw new Error('banner');
-        return res.blob();
-      }).then(sendPhoto).catch(restoreButton);
-      return;
-    }
-
     fetch('https://script.google.com/macros/s/AKfycbxkHyTQLs2PBpwtbnprfuhysb-bvoYjk2rDFlD_6ahPc5-485R5_C-7QH5Mojy4gSgL/exec', {
       method: 'POST',
       mode: 'no-cors',
@@ -815,7 +786,9 @@
         name: name,
         phone: phone,
         discipline: discipline,
-        source: 'клубштурм.рф'
+        source: 'клубштурм.рф',
+        message: message,
+        bannerUrl: bannerUrl
       })
     }).then(showSuccess).catch(restoreButton);
   }
