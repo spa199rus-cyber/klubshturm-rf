@@ -2669,3 +2669,56 @@ button {
   box-shadow: var(--card-glow-hot);
   border-color: var(--color-gold-light);
 }
+
+.trainers__bio,
+.faq__rest {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.4s ease;
+}
+
+.trainers__bio.is-open,
+.faq__rest.is-open {
+  grid-template-rows: 1fr;
+}
+
+.trainers__bio-inner,
+.faq__rest-inner {
+  overflow: hidden;
+}
+
+.trainers__more {
+  margin-top: 0.9rem;
+  height: 40px;
+  font-size: 0.92rem;
+}
+
+.faq__more-btn {
+  margin-top: 1.25rem;
+}
+
+.discipline-gear {
+  margin: 0;
+  padding-left: 1.15rem;
+  color: var(--color-text);
+  font-size: 0.95rem;
+  line-height: 1.55;
+}
+
+.discipline-gear li + li {
+  margin-top: 0.65rem;
+}
+
+.about__shot img,
+.gyms__photo img,
+.trainers__photo img,
+.dir-card img,
+.dir-card.is-active img,
+.dir-deck .dir-card:hover img,
+.dir-deck:hover .dir-card.is-active:not(:hover) img {
+  filter: contrast(1.08) saturate(0.82) brightness(0.95);
+}
+
+.fit__coach-img {
+  filter: contrast(1.08) saturate(0.82) brightness(0.95) drop-shadow(0 12px 24px rgba(0, 0, 0, 0.65));
+}
