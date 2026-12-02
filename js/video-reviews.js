@@ -65,35 +65,7 @@ window.SHTURM_VIDEO_REVIEWS = [
     { id: "cheremushki", label: "Черёмушки" }
   ];
 
-  var POSTERS = {
-    belyaevo: [
-      "images/halls/belyaevo-adult-zal-1.webp",
-      "images/halls/belyaevo-adult-zal-3.webp",
-      "images/halls/belyaevo-adult-zal-5.webp",
-      "images/halls/belyaevo-adult-zal-8.webp"
-    ],
-    chertanovo: [
-      "images/halls/chertanovo-zal-1.webp",
-      "images/halls/chertanovo-zal-3.webp",
-      "images/halls/chertanovo-zal-5.webp",
-      "images/halls/chertanovo-zal-7.webp"
-    ],
-    butovo: [
-      "images/halls/butovo-zal-1.webp",
-      "images/halls/butovo-zal-3.webp",
-      "images/halls/butovo-zal-5.webp",
-      "images/halls/butovo-zal-7.webp"
-    ],
-    cheremushki: [
-      "images/halls/cheremushki-zal-1.webp",
-      "images/halls/cheremushki-zal-2.webp",
-      "images/halls/cheremushki-zal-3.webp",
-      "images/halls/cheremushki-zal-4.webp"
-    ]
-  };
-
   var reviews = window.SHTURM_VIDEO_REVIEWS || [];
-  var posterCursor = {};
 
   function escapeHtml(value) {
     return String(value || "")
@@ -103,36 +75,27 @@ window.SHTURM_VIDEO_REVIEWS = [
       .replace(/"/g, "&quot;");
   }
 
-  function posterFor(branch) {
-    var list = POSTERS[branch] || POSTERS.belyaevo;
-    var index = posterCursor[branch] || 0;
-    posterCursor[branch] = index + 1;
-    return list[index % list.length];
-  }
-
-  function coverHtml(item) {
-    var title = escapeHtml(item.title);
+  function frameHtml(item) {
+    var src =
+      "https://vkvideo.ru/video_ext.php?oid=" +
+      String(item.oid || "") +
+      "&id=" +
+      String(item.clipId || "") +
+      "&hd=2";
     return (
-      '<button type="button" class="video-reviews__cover" data-video-play aria-label="Смотреть видео: ' + title + '">' +
-        '<img src="' + escapeHtml(item.poster) + '" alt="' + title + '" width="360" height="640" loading="lazy" decoding="async">' +
-        '<span class="video-reviews__shade" aria-hidden="true"></span>' +
-        '<span class="video-reviews__play" aria-hidden="true"></span>' +
-        '<span class="video-reviews__caption">' + title + "</span>" +
-      "</button>"
+      '<div class="video-reviews__frame">' +
+        '<iframe src="' + escapeHtml(src) + '" title="' + escapeHtml(item.title) + '" allow="autoplay; encrypted-media; fullscreen; picture-in-picture; screen-wake-lock;" allowfullscreen loading="lazy"></iframe>' +
+      "</div>"
     );
   }
 
-  function playerHtml(item) {
-    var oid = String(item.oid || "");
-    var clipId = String(item.clipId || "");
-    var src =
-      "https://vkvideo.ru/video_ext.php?oid=" +
-      oid +
-      "&id=" +
-      clipId +
-      "&hd=2&autoplay=1";
+  function cardHtml(item) {
     return (
-      '<iframe src="' + escapeHtml(src) + '" title="' + escapeHtml(item.title) + '" allow="autoplay; encrypted-media; fullscreen; picture-in-picture; screen-wake-lock;" allowfullscreen loading="lazy"></iframe>'
+      '<article class="video-reviews__card">' +
+        frameHtml(item) +
+        '<p class="video-reviews__caption">' + escapeHtml(item.title) + "</p>" +
+        '<a class="video-reviews__vk" href="' + escapeHtml(item.url) + '" target="_blank" rel="noopener noreferrer">Открыть в VK ↗</a>' +
+      "</article>"
     );
   }
 
@@ -146,54 +109,17 @@ window.SHTURM_VIDEO_REVIEWS = [
       return;
     }
 
-    items.forEach(function (item) {
-      item.poster = posterFor(item.branch);
-    });
-
     var filters = section.querySelector("[data-video-filters]");
     var track = section.querySelector("[data-video-track]");
-    var activeCard = null;
-    var activeFilter = mode === "all" ? "all" : mode;
-
-    function visibleItems() {
-      if (activeFilter === "all") return items;
-      return items.filter(function (item) {
-        return item.branch === activeFilter;
-      });
-    }
-
-    function stopCard(card) {
-      if (!card) return;
-      var stage = card.querySelector(".video-reviews__stage");
-      var index = Number(card.getAttribute("data-review-index"));
-      stage.innerHTML = coverHtml(items[index]);
-      card.classList.remove("is-playing");
-      if (activeCard === card) activeCard = null;
-    }
-
-    function playCard(card) {
-      if (activeCard && activeCard !== card) stopCard(activeCard);
-      var stage = card.querySelector(".video-reviews__stage");
-      var index = Number(card.getAttribute("data-review-index"));
-      stage.innerHTML = playerHtml(items[index]);
-      card.classList.add("is-playing");
-      activeCard = card;
-    }
+    var activeFilter = "all";
 
     function renderCards() {
-      stopCard(activeCard);
-      var list = visibleItems();
-      track.innerHTML = list
-        .map(function (item) {
-          var index = items.indexOf(item);
-          return (
-            '<article class="video-reviews__card" data-review-index="' + index + '">' +
-              '<div class="video-reviews__stage">' + coverHtml(item) + "</div>" +
-              '<a class="video-reviews__vk" href="' + escapeHtml(item.url) + '" target="_blank" rel="noopener noreferrer">Смотреть в VK</a>' +
-            "</article>"
-          );
-        })
-        .join("");
+      var list = activeFilter === "all"
+        ? items
+        : items.filter(function (item) {
+            return item.branch === activeFilter;
+          });
+      track.innerHTML = list.map(cardHtml).join("");
     }
 
     if (filters && mode === "all") {
@@ -228,13 +154,6 @@ window.SHTURM_VIDEO_REVIEWS = [
         renderCards();
       });
     }
-
-    track.addEventListener("click", function (event) {
-      var play = event.target.closest("[data-video-play]");
-      if (!play || !track.contains(play)) return;
-      var card = play.closest(".video-reviews__card");
-      if (card) playCard(card);
-    });
 
     renderCards();
   }
