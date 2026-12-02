@@ -3054,6 +3054,119 @@ body.hall-lightbox-open {
   right: 0.5rem;
 }
 
+.first-visit {
+  scroll-margin-top: 5.5rem;
+  padding: clamp(2.75rem, 5vw, 4.25rem) var(--gutter);
+  background: var(--color-bg);
+}
+
+.first-visit + .first-visit {
+  padding-top: 0;
+}
+
+.first-visit__inner {
+  width: min(1180px, 100%);
+  margin: 0 auto;
+}
+
+.first-visit__title {
+  margin: 0;
+  color: var(--color-text);
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+}
+
+.first-visit__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  margin-top: 1.5rem;
+}
+
+.first-visit__card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 1.15rem 1.1rem 1.25rem;
+  border: 1px solid var(--bronze-50);
+  border-radius: 12px;
+  background: var(--color-surface);
+}
+
+.first-visit__meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.first-visit__num {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border: 1px solid var(--color-gold);
+  border-radius: 8px;
+  color: var(--color-gold);
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.first-visit__meta .icon,
+.first-visit__meta svg {
+  width: 1.5rem;
+  height: 1.5rem;
+  color: var(--color-gold-light);
+}
+
+.first-visit__card h3 {
+  margin: 0.9rem 0 0;
+  color: var(--color-gold);
+  font-size: 1.05rem;
+  line-height: 1.35;
+}
+
+.first-visit__card p {
+  margin: 0.7rem 0 0;
+  color: var(--color-text);
+  font-size: 0.95rem;
+  line-height: 1.55;
+}
+
+.first-visit__actions {
+  display: flex;
+  justify-content: center;
+  margin-top: 1.35rem;
+}
+
+.first-visit__cta {
+  height: auto;
+  min-height: 48px;
+  max-width: 100%;
+  padding: 0.75rem 1.15rem;
+  white-space: normal;
+}
+
+@media (min-width: 800px) {
+  .first-visit__grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  .first-visit__card:nth-child(-n + 3) {
+    grid-column: span 2;
+  }
+
+  .first-visit__card:nth-child(n + 4) {
+    grid-column: span 3;
+  }
+}
+
 @media (min-width: 800px) {
   .hall-gallery__grid {
     grid-template-columns: repeat(4, minmax(0, 1fr));
