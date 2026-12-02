@@ -83,7 +83,7 @@ window.SHTURM_VIDEO_REVIEWS = [
       String(item.clipId || "") +
       "&hd=2";
     return (
-      '<div class="video-reviews__frame">' +
+      '<div class="video-reviews__frame video-review-player">' +
         '<iframe src="' + escapeHtml(src) + '" title="' + escapeHtml(item.title) + '" allow="autoplay; encrypted-media; fullscreen; picture-in-picture; screen-wake-lock;" allowfullscreen loading="lazy"></iframe>' +
       "</div>"
     );
@@ -91,10 +91,9 @@ window.SHTURM_VIDEO_REVIEWS = [
 
   function cardHtml(item) {
     return (
-      '<article class="video-reviews__card">' +
+      '<article class="video-reviews__card video-review-card">' +
         frameHtml(item) +
         '<p class="video-reviews__caption">' + escapeHtml(item.title) + "</p>" +
-        '<a class="video-reviews__vk" href="' + escapeHtml(item.url) + '" target="_blank" rel="noopener noreferrer">Открыть в VK ↗</a>' +
       "</article>"
     );
   }
