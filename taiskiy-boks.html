@@ -550,54 +550,10 @@
             Выберите удобный филиал и формат занятий — мы подготовим обращение для администратора.
           </p>
 
-          <form id="shturmBookingForm" data-success="shturmFormSuccess" onsubmit="handleShturmBooking(event)">
-            <div class="shturm-form-group">
-              <label for="shturm-name">Ваше имя</label>
-              <input id="shturm-name" name="name" type="text" class="shturm-input" placeholder="Например, Александр" required>
-            </div>
-
-            <div class="shturm-form-group">
-              <label for="shturm-phone">Телефон для связи</label>
-              <input id="shturm-phone" name="phone" type="tel" class="shturm-input" placeholder="+7 (___) ___-__-__" required>
-            </div>
-
-            <div class="shturm-form-group">
-              <label for="shturm-gym">Выберите зал</label>
-              <select id="shturm-gym" name="hall" class="shturm-select" data-booking-hall>
-                <option value="Беляево — Взрослый зал (ул. Миклухо-Маклая, 18к3)">Беляево — Взрослый зал (ул. Миклухо-Маклая, д. 18, корп. 3)</option>
-                <option value="Беляево — Детский зал (ул. Профсоюзная, 112)">Беляево — Отдельный детский зал (ул. Профсоюзная, д. 112)</option>
-                <option value="Черёмушки (ул. Вавилова, 81к1)">Черёмушки (ул. Вавилова, д. 81, корп. 1)</option>
-                <option value="Южное Бутово (ул. Скобелевская, 22)">Южное Бутово (ул. Скобелевская, д. 22)</option>
-                <option value="Чертаново (ул. Азовская, 32)">Чертаново (ул. Азовская, д. 32)</option>
-              </select>
-            </div>
-
-            <div class="shturm-form-group">
-              <label for="shturm-format">Формат занятий</label>
-              <select id="shturm-format" class="shturm-select">
-                <option value="Разовая тренировка в группе (1 500 ₽)">Разовая тренировка в группе (1 500 ₽)</option>
-                <option value="Абонемент на месяц (от 9 000 ₽)">Абонемент на месяц (от 9 000 ₽)</option>
-                <option value="Персональная тренировка с тренером (от 3 500 ₽)">Персональная тренировка (от 3 500 ₽)</option>
-                <option value="Детская группа">Детская секция</option>
-              </select>
-            </div>
-            <input type="hidden" name="discipline" value="Тайский бокс" data-booking-discipline data-default-discipline="Тайский бокс">
-
-            <label class="shturm-checkbox-row">
-              <input type="checkbox" required checked>
-              <span>
-                Я даю <button type="button" class="shturm-link-btn" onclick="openShturmModal('modal-consent')">согласие на обработку персональных данных</button>
-                и принимаю условия <button type="button" class="shturm-link-btn" onclick="openShturmModal('modal-privacy')">Политики конфиденциальности</button>.
-              </span>
-            </label>
-
-            <button type="submit" class="shturm-btn-gold" style="width: 100%;" data-goal="enroll">
-              Отправить заявку на тренировку
+          <button class="shturm-btn-gold" type="button" style="width: 100%;" data-open-booking>
+              Записаться
               <i data-lucide="chevrons-right" style="width: 18px; height: 18px;"></i>
             </button>
-          </form>
-
-          <div id="shturmFormSuccess" class="shturm-form-success"></div>
         </div>
       </div>
     </div>
@@ -632,24 +588,68 @@
     <h3 class="booking-modal__title" id="booking-modal-title">Записаться на тренировку</h3>
     <form id="modalBookingForm" data-success="modalFormSuccess" onsubmit="handleShturmBooking(event)">
       <div class="shturm-form-group">
-        <label for="modal-name">Ваше имя</label>
-        <input id="modal-name" name="name" type="text" class="shturm-input" placeholder="Например, Александр" required>
-      </div>
-      <div class="shturm-form-group">
-        <label for="modal-phone">Телефон для связи</label>
-        <input id="modal-phone" name="phone" type="tel" class="shturm-input" placeholder="+7 (___) ___-__-__" required>
-      </div>
-      <div class="shturm-form-group">
-        <label for="modal-gym">Выберите зал</label>
-        <select id="modal-gym" name="hall" class="shturm-select" data-booking-hall>
-          <option value="Беляево — Взрослый зал (ул. Миклухо-Маклая, 18к3)">Беляево — Взрослый зал (ул. Миклухо-Маклая, д. 18, корп. 3)</option>
-          <option value="Беляево — Детский зал (ул. Профсоюзная, 112)">Беляево — Отдельный детский зал (ул. Профсоюзная, д. 112)</option>
-          <option value="Черёмушки (ул. Вавилова, 81к1)">Черёмушки (ул. Вавилова, д. 81, корп. 1)</option>
-          <option value="Южное Бутово (ул. Скобелевская, 22)">Южное Бутово (ул. Скобелевская, д. 22)</option>
-          <option value="Чертаново (ул. Азовская, 32)">Чертаново (ул. Азовская, д. 32)</option>
+        <label for="modal-gym">Зал</label>
+        <select id="modal-gym" name="hall" class="shturm-select" required>
+          <option value="">Выберите зал</option>
+          <option value="Беляево — взрослый зал (ул. Миклухо-Маклая)">Беляево — взрослый зал (ул. Миклухо-Маклая)</option>
+          <option value="Беляево — детский зал (ул. Профсоюзная)">Беляево — детский зал (ул. Профсоюзная)</option>
+          <option value="Чертаново (ул. Азовская)">Чертаново (ул. Азовская)</option>
+          <option value="Южное Бутово">Южное Бутово</option>
+          <option value="Черёмушки (ул. Вавилова)">Черёмушки (ул. Вавилова)</option>
         </select>
       </div>
-      <input type="hidden" name="discipline" value="Тайский бокс" data-booking-discipline data-default-discipline="Тайский бокс">
+      <div class="shturm-form-group">
+        <label id="modal-audience-label">Для кого</label>
+        <div class="booking-choices" role="radiogroup" aria-labelledby="modal-audience-label">
+          <label class="booking-choice">
+            <input type="radio" name="audience" value="Взрослый" required data-booking-audience="adult">
+            <span data-booking-audience-label>Взрослый</span>
+          </label>
+          <label class="booking-choice">
+            <input type="radio" name="audience" value="Ребёнок" required data-booking-audience="child">
+            <span>Ребёнок</span>
+          </label>
+        </div>
+      </div>
+      <div class="shturm-form-group">
+        <label id="modal-format-label">Формат тренировок</label>
+        <div class="booking-choices" role="radiogroup" aria-labelledby="modal-format-label">
+          <label class="booking-choice">
+            <input type="radio" name="format" value="В группе" required>
+            <span>В группе</span>
+          </label>
+          <label class="booking-choice">
+            <input type="radio" name="format" value="Персонально" required>
+            <span>Персонально</span>
+          </label>
+        </div>
+      </div>
+      <div class="shturm-form-group">
+        <label for="modal-discipline-field">Направление</label>
+        <select id="modal-discipline-field" name="discipline" class="shturm-select" required>
+          <option value="">Выберите направление</option>
+          <option value="Бокс (в том числе женский)">Бокс (в том числе женский)</option>
+          <option value="Кикбоксинг (в том числе женский)">Кикбоксинг (в том числе женский)</option>
+          <option value="Самбо">Самбо</option>
+          <option value="Боевое самбо">Боевое самбо</option>
+          <option value="ММА">ММА</option>
+          <option value="Тайский бокс">Тайский бокс</option>
+          <option value="Грепплинг / Джиу-джитсу">Грепплинг / Джиу-джитсу</option>
+          <option value="Карате (детское)">Карате (детское)</option>
+          <option value="Силовая выносливость / Кроссфит">Силовая выносливость / Кроссфит</option>
+          <option value="Самооборона">Самооборона</option>
+          <option value="Крав-мага">Крав-мага</option>
+          <option value="Нужна консультация (помочь выбрать)">Нужна консультация (помочь выбрать)</option>
+        </select>
+      </div>
+      <div class="shturm-form-group">
+        <label for="modal-name">Имя</label>
+        <input id="modal-name" name="name" type="text" class="shturm-input" placeholder="Например, Александр" autocomplete="name" required>
+      </div>
+      <div class="shturm-form-group">
+        <label for="modal-phone">Телефон</label>
+        <input id="modal-phone" name="phone" type="tel" class="shturm-input" inputmode="tel" autocomplete="tel" placeholder="+7 (___) ___-__-__" required>
+      </div>
       <button type="submit" class="shturm-btn-gold" style="width: 100%;">Отправить заявку на тренировку</button>
       <div id="modalFormSuccess" class="shturm-form-success"></div>
     </form>
@@ -710,142 +710,12 @@
     var el = document.getElementById(id);
     if (el) el.classList.remove('is-open');
   }
-  function applyBookingPrefill(hall, discipline) {
-    document.querySelectorAll('[data-booking-hall]').forEach(function (select) {
-      var matched = false;
-      if (hall) {
-        Array.prototype.forEach.call(select.options, function (option) {
-          if (option.value === hall) matched = true;
-        });
-      }
-      if (matched) {
-        select.value = hall;
-      } else if (!hall) {
-        select.selectedIndex = 0;
-      }
-    });
-    document.querySelectorAll('[data-booking-discipline]').forEach(function (input) {
-      if (discipline) {
-        input.value = discipline;
-      } else {
-        input.value = input.getAttribute('data-default-discipline') || input.value || '';
-      }
-    });
-    document.querySelectorAll('.shturm-form-success').forEach(function (box) {
-      box.style.display = 'none';
-      box.textContent = '';
-    });
-  }
-  window.applyBookingPrefill = applyBookingPrefill;
-
-  function shturmLeadBanner(hall) {
-    var file = 'lead-default.png';
-    var value = String(hall || '').toLowerCase();
-    if (value.indexOf('беляево') !== -1) file = 'lead-belyaevo.png';
-    else if (value.indexOf('бутово') !== -1) file = 'lead-butovo.png';
-    else if (value.indexOf('чертаново') !== -1 || value.indexOf('азов') !== -1) file = 'lead-azovskaya.png';
-    else if (value.indexOf('черём') !== -1 || value.indexOf('черемуш') !== -1 || value.indexOf('вавилов') !== -1) file = 'lead-vavilova.png';
-    else {
-      var path = (location.pathname || '').toLowerCase();
-      if (path.indexOf('belyaevo') !== -1) file = 'lead-belyaevo.png';
-      else if (path.indexOf('butovo') !== -1) file = 'lead-butovo.png';
-      else if (path.indexOf('chertanovo') !== -1) file = 'lead-azovskaya.png';
-      else if (path.indexOf('cheremushki') !== -1) file = 'lead-vavilova.png';
-    }
-    return 'https://xn--90ardftlfc7b.xn--p1ai/images/leads/' + file;
-  }
-
-  function shturmLeadSource() {
-    var utm = '';
-    try {
-      utm = new URLSearchParams(window.location.search).get('utm_source') || '';
-    } catch (err) {
-      utm = '';
-    }
-    if (utm) return utm;
-    if (document.referrer) return document.referrer;
-    return 'Прямой заход';
-  }
-
-  function handleShturmBooking(e) {
-    e.preventDefault();
-    var form = e.target;
-    var nameInput = form.querySelector('[name="name"]');
-    var phoneInput = form.querySelector('[name="phone"]');
-    var hallInput = form.querySelector('[name="hall"]');
-    var disciplineInput = form.querySelector('[name="discipline"]');
-    var button = form.querySelector('[type="submit"]');
-    var box = document.getElementById(form.getAttribute('data-success'));
-    var phone = phoneInput ? phoneInput.value.trim() : '';
-    if (!phone) {
-      if (phoneInput) phoneInput.focus();
-      return;
-    }
-    if (!button || button.disabled) return;
-    if (!button.getAttribute('data-label')) {
-      button.setAttribute('data-label', button.innerHTML);
-    }
-    button.disabled = true;
-    button.textContent = 'Отправляем...';
-    var name = nameInput ? nameInput.value.trim() : '';
-    var hall = hallInput ? hallInput.value : '';
-    var discipline = disciplineInput && disciplineInput.value.trim() ? disciplineInput.value.trim() : 'Не указано';
-    var bannerUrl = shturmLeadBanner(hall);
-    var message = [
-      'Имя: ' + name,
-      'Телефон: ' + phone,
-      'Зал: ' + hall,
-      'Направление: ' + discipline,
-      '',
-      '🌐 Сайт: клубштурм.рф (страница: ' + document.title + ')',
-      '📊 Источник: ' + shturmLeadSource()
-    ].join('\n');
-
-    function restoreButton() {
-      button.disabled = false;
-      button.innerHTML = button.getAttribute('data-label');
-      if (window.lucide) window.lucide.createIcons();
-    }
-
-    function showSuccess() {
-      if (box) {
-        box.style.display = 'block';
-        box.textContent = 'Заявка принята! Администратор скоро свяжется с вами';
-      }
-      var presetDiscipline = discipline !== 'Не указано' ? discipline : '';
-      form.reset();
-      if (presetDiscipline) {
-        document.querySelectorAll('[data-booking-discipline]').forEach(function (input) {
-          input.value = presetDiscipline;
-        });
-      }
-      restoreButton();
-      if (typeof window.trackGoal === 'function') window.trackGoal('form_submit');
-      if (typeof ym === 'function') ym(114814443, 'reachGoal', 'lead_form');
-    }
-
-    fetch('https://script.google.com/macros/s/AKfycbxkHyTQLs2PBpwtbnprfuhysb-bvoYjk2rDFlD_6ahPc5-485R5_C-7QH5Mojy4gSgL/exec', {
-      method: 'POST',
-      mode: 'no-cors',
-      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify({
-        hall: hall,
-        name: name,
-        phone: phone,
-        discipline: discipline,
-        source: 'клубштурм.рф',
-        message: message,
-        bannerUrl: bannerUrl,
-        page: document.title
-      })
-    }).then(showSuccess).catch(restoreButton);
-  }
   if (window.lucide) {
     window.lucide.createIcons();
   }
 </script>
 <!-- ==================== КОНЕЦ СЕКЦИИ КОНТАКТЫ И ПОДВАЛ ==================== -->
 
-<script src="js/main.js"></script>
+<script src="js/main.js?v=20261202b"></script>
 </body>
 </html>

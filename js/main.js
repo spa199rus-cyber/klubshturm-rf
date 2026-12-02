@@ -220,47 +220,331 @@
     });
   });
 
-  function bookingDisciplineFrom(opener) {
-    var named = opener.getAttribute("data-discipline");
-    if (named) {
-      return named;
-    }
-    if (opener.id === "discipline-modal-enroll" && disciplineTitle) {
-      return disciplineTitle.textContent.trim();
-    }
-    if (opener.classList.contains("fit__enroll")) {
-      var recommended = document.querySelector("[data-fit='disciplines']");
-      if (recommended && recommended.textContent.trim()) {
-        return recommended.textContent.trim();
-      }
-    }
+  var HALL_ADULT = "Беляево — взрослый зал (ул. Миклухо-Маклая)";
+  var HALL_KIDS = "Беляево — детский зал (ул. Профсоюзная)";
+  var HALL_CHERT = "Чертаново (ул. Азовская)";
+  var HALL_BUTOVO = "Южное Бутово";
+  var HALL_CHEREM = "Черёмушки (ул. Вавилова)";
+  var AUDIENCE_ADULT = "Взрослый";
+  var AUDIENCE_PAIR = "Взрослый (пара / с другом)";
+  var AUDIENCE_CHILD = "Ребёнок";
+  var DISCIPLINE_ALIASES = {
+    "бокс": "Бокс (в том числе женский)",
+    "женский бокс": "Бокс (в том числе женский)",
+    "бокс (в том числе женский)": "Бокс (в том числе женский)",
+    "кикбоксинг": "Кикбоксинг (в том числе женский)",
+    "женский кикбоксинг": "Кикбоксинг (в том числе женский)",
+    "кикбоксинг (в том числе женский)": "Кикбоксинг (в том числе женский)",
+    "самбо": "Самбо",
+    "боевое самбо": "Боевое самбо",
+    "мма": "ММА",
+    "тайский бокс": "Тайский бокс",
+    "грепплинг / джиу-джитсу": "Грепплинг / Джиу-джитсу",
+    "грэпплинг / джиу-джитсу": "Грепплинг / Джиу-джитсу",
+    "детское каратэ": "Карате (детское)",
+    "каратэ (детское)": "Карате (детское)",
+    "карате (детское)": "Карате (детское)",
+    "силовая выносливость": "Силовая выносливость / Кроссфит",
+    "силовая выносливость / кроссфит": "Силовая выносливость / Кроссфит",
+    "самооборона": "Самооборона",
+    "крав-мага": "Крав-мага",
+    "нужна консультация (помочь выбрать)": "Нужна консультация (помочь выбрать)"
+  };
+
+  function canonicalHall(raw) {
+    var value = String(raw || "").toLowerCase();
+    if (!value) return "";
+    if (value.indexOf("профсоюз") !== -1 || value.indexOf("детск") !== -1) return HALL_KIDS;
+    if (value.indexOf("беляево") !== -1 || value.indexOf("миклухо") !== -1) return HALL_ADULT;
+    if (value.indexOf("чертан") !== -1 || value.indexOf("азов") !== -1) return HALL_CHERT;
+    if (value.indexOf("бутово") !== -1 || value.indexOf("скобелев") !== -1) return HALL_BUTOVO;
+    if (value.indexOf("черём") !== -1 || value.indexOf("черемуш") !== -1 || value.indexOf("вавилов") !== -1) return HALL_CHEREM;
     return "";
+  }
+
+  function canonicalDiscipline(raw) {
+    var value = String(raw || "").trim().toLowerCase();
+    return DISCIPLINE_ALIASES[value] || "";
+  }
+
+  function pageBookingDefaults() {
+    var path = (location.pathname || "").toLowerCase();
+    var file = path.split("/").pop() || "index.html";
+    var hall = "";
+    if (file.indexOf("belyaevo") !== -1) hall = HALL_ADULT;
+    else if (file.indexOf("chertanovo") !== -1) hall = HALL_CHERT;
+    else if (file.indexOf("butovo") !== -1) hall = HALL_BUTOVO;
+    else if (file.indexOf("cheremushki") !== -1) hall = HALL_CHEREM;
+    var disciplines = {
+      "boks.html": "Бокс (в том числе женский)",
+      "kickboxing.html": "Кикбоксинг (в том числе женский)",
+      "sambo.html": "Самбо",
+      "boevoe-sambo.html": "Боевое самбо",
+      "mma.html": "ММА",
+      "taiskiy-boks.html": "Тайский бокс",
+      "grappling-bjj.html": "Грепплинг / Джиу-джитсу",
+      "karate.html": "Карате (детское)",
+      "crossfit.html": "Силовая выносливость / Кроссфит",
+      "samooborona.html": "Самооборона",
+      "krav-maga.html": "Крав-мага"
+    };
+    return {
+      hall: hall,
+      discipline: disciplines[file] || "",
+      audience: file === "karate.html" ? "child" : ""
+    };
+  }
+
+  function hallFromQuiz(quiz) {
+    if (!quiz || !quiz.area) return "";
+    if (quiz.area === "belyaevo") {
+      return quiz.who === "child" || quiz.goal === "kids" ? HALL_KIDS : HALL_ADULT;
+    }
+    if (quiz.area === "cheremushki") return HALL_CHEREM;
+    if (quiz.area === "butovo") return HALL_BUTOVO;
+    if (quiz.area === "chertanovo") return HALL_CHERT;
+    return "";
+  }
+
+  function bookingPresetFrom(opener) {
+    var preset = {
+      hall: opener.getAttribute("data-hall") || "",
+      discipline: opener.getAttribute("data-discipline") || "",
+      audience: opener.getAttribute("data-audience") || "",
+      pair: false
+    };
+    if (opener.id === "discipline-modal-enroll" && disciplineTitle) {
+      preset.discipline = disciplineTitle.textContent.trim();
+    }
+    if (opener.classList.contains("fit__enroll") && window.shturmQuizState) {
+      var quiz = window.shturmQuizState;
+      if (quiz.who === "child" || quiz.goal === "kids") {
+        preset.audience = "child";
+        preset.pair = false;
+      } else if (quiz.who === "pair") {
+        preset.audience = "adult";
+        preset.pair = true;
+      } else if (quiz.who === "self") {
+        preset.audience = "adult";
+      }
+      preset.hall = hallFromQuiz(quiz);
+      preset.discipline = "Нужна консультация (помочь выбрать)";
+    }
+    return preset;
+  }
+
+  function phoneDigits(value) {
+    var digits = String(value || "").replace(/\D/g, "");
+    if (digits.charAt(0) === "8") digits = "7" + digits.slice(1);
+    if (digits && digits.charAt(0) !== "7") digits = "7" + digits;
+    return digits.slice(0, 11);
+  }
+
+  function phoneMask(digits) {
+    if (!digits) return "";
+    var rest = digits.slice(1);
+    var out = "+7";
+    if (!rest.length) return out;
+    out += " (" + rest.slice(0, 3);
+    if (rest.length >= 3) out += ")";
+    if (rest.length > 3) out += " " + rest.slice(3, 6);
+    if (rest.length > 6) out += "-" + rest.slice(6, 8);
+    if (rest.length > 8) out += "-" + rest.slice(8, 10);
+    return out;
+  }
+
+  function validateBookingPhone(input) {
+    if (!input) return;
+    var digits = phoneDigits(input.value);
+    if (digits.length === 11 && digits.charAt(0) === "7") input.setCustomValidity("");
+    else input.setCustomValidity("Укажите телефон полностью: +7 (999) 123-45-67");
+  }
+
+  function shturmLeadBanner(hall) {
+    var file = "lead-default.png";
+    var value = String(hall || "").toLowerCase();
+    if (value.indexOf("беляево") !== -1) file = "lead-belyaevo.png";
+    else if (value.indexOf("бутово") !== -1) file = "lead-butovo.png";
+    else if (value.indexOf("чертаново") !== -1 || value.indexOf("азов") !== -1) file = "lead-azovskaya.png";
+    else if (value.indexOf("черём") !== -1 || value.indexOf("черемуш") !== -1 || value.indexOf("вавилов") !== -1) file = "lead-vavilova.png";
+    else {
+      var path = (location.pathname || "").toLowerCase();
+      if (path.indexOf("belyaevo") !== -1) file = "lead-belyaevo.png";
+      else if (path.indexOf("butovo") !== -1) file = "lead-butovo.png";
+      else if (path.indexOf("chertanovo") !== -1) file = "lead-azovskaya.png";
+      else if (path.indexOf("cheremushki") !== -1) file = "lead-vavilova.png";
+    }
+    return "https://xn--90ardftlfc7b.xn--p1ai/images/leads/" + file;
+  }
+
+  function shturmLeadSource() {
+    var utm = "";
+    try {
+      utm = new URLSearchParams(window.location.search).get("utm_source") || "";
+    } catch (err) {
+      utm = "";
+    }
+    if (utm) return utm;
+    if (document.referrer) return document.referrer;
+    return "Прямой заход";
+  }
+
+  window.applyBookingPrefill = function (preset) {
+    preset = preset || {};
+    var form = document.getElementById("modalBookingForm");
+    if (!form) return;
+    form.reset();
+    var page = pageBookingDefaults();
+    var explicitHall = canonicalHall(preset.hall);
+    var discipline = canonicalDiscipline(preset.discipline) || page.discipline;
+    var audience = preset.audience || page.audience;
+    if (discipline === "Карате (детское)" && !audience) audience = "child";
+    var hall = explicitHall || page.hall;
+    if ((audience === "child" || discipline === "Карате (детское)") && !explicitHall && !page.hall) {
+      hall = HALL_KIDS;
+    }
+    var hallSelect = form.querySelector('[name="hall"]');
+    if (hallSelect && hall) hallSelect.value = hall;
+    var disciplineSelect = form.querySelector('[name="discipline"]');
+    if (disciplineSelect && discipline) disciplineSelect.value = discipline;
+    var adult = form.querySelector('[data-booking-audience="adult"]');
+    var adultLabel = form.querySelector("[data-booking-audience-label]");
+    var child = form.querySelector('[data-booking-audience="child"]');
+    var adultValue = preset.pair ? AUDIENCE_PAIR : AUDIENCE_ADULT;
+    if (adult) {
+      adult.value = adultValue;
+      adult.checked = audience === "adult" || (preset.pair && audience !== "child");
+    }
+    if (adultLabel) adultLabel.textContent = adultValue;
+    if (child) child.checked = audience === "child";
+    form.querySelectorAll('[name="format"]').forEach(function (input) {
+      input.checked = false;
+    });
+    var phone = form.querySelector('[name="phone"]');
+    if (phone) phone.setCustomValidity("");
+    var box = document.getElementById(form.getAttribute("data-success"));
+    if (box) {
+      box.style.display = "none";
+      box.textContent = "";
+    }
+  };
+
+  window.handleShturmBooking = function (e) {
+    var form = e.target;
+    var phoneInput = form.querySelector('[name="phone"]');
+    validateBookingPhone(phoneInput);
+    if (!form.checkValidity()) {
+      form.reportValidity();
+      e.preventDefault();
+      return;
+    }
+    e.preventDefault();
+    var nameInput = form.querySelector('[name="name"]');
+    var hallInput = form.querySelector('[name="hall"]');
+    var disciplineInput = form.querySelector('[name="discipline"]');
+    var audienceInput = form.querySelector('[name="audience"]:checked');
+    var formatInput = form.querySelector('[name="format"]:checked');
+    var button = form.querySelector('[type="submit"]');
+    var box = document.getElementById(form.getAttribute("data-success"));
+    if (!button || button.disabled) return;
+    if (!button.getAttribute("data-label")) button.setAttribute("data-label", button.innerHTML);
+    button.disabled = true;
+    button.textContent = "Отправляем...";
+    var name = nameInput ? nameInput.value.trim() : "";
+    var phone = phoneInput ? phoneInput.value.trim() : "";
+    var hall = hallInput ? hallInput.value : "";
+    var discipline = disciplineInput ? disciplineInput.value : "";
+    var audience = audienceInput ? audienceInput.value : "";
+    var format = formatInput ? formatInput.value : "";
+    var trafficSource = shturmLeadSource();
+    var bannerUrl = shturmLeadBanner(hall);
+    var pageName = document.title;
+    var message = [
+      "Имя: " + name,
+      "Телефон: " + phone,
+      "Зал: " + hall,
+      "Для кого: " + audience,
+      "Формат: " + format,
+      "Направление: " + discipline,
+      "",
+      "🌐 Сайт: клубштурм.рф (страница: " + pageName + ")",
+      "📊 Источник: " + trafficSource
+    ].join("\n");
+
+    function restoreButton() {
+      button.disabled = false;
+      button.innerHTML = button.getAttribute("data-label");
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    function showSuccess() {
+      if (box) {
+        box.style.display = "block";
+        box.textContent = "Заявка принята! Администратор скоро свяжется с вами";
+      }
+      form.reset();
+      var adult = form.querySelector('[data-booking-audience="adult"]');
+      var adultLabel = form.querySelector("[data-booking-audience-label]");
+      if (adult) adult.value = AUDIENCE_ADULT;
+      if (adultLabel) adultLabel.textContent = AUDIENCE_ADULT;
+      restoreButton();
+      if (typeof window.trackGoal === "function") window.trackGoal("form_submit");
+      if (typeof ym === "function") ym(114814443, "reachGoal", "lead_form");
+    }
+
+    fetch("https://script.google.com/macros/s/AKfycbxkHyTQLs2PBpwtbnprfuhysb-bvoYjk2rDFlD_6ahPc5-485R5_C-7QH5Mojy4gSgL/exec", {
+      method: "POST",
+      mode: "no-cors",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({
+        hall: hall,
+        audience: audience,
+        format: format,
+        discipline: discipline,
+        name: name,
+        phone: phone,
+        page: pageName,
+        trafficSource: trafficSource,
+        bannerUrl: bannerUrl,
+        source: "клубштурм.рф",
+        message: message
+      })
+    }).then(showSuccess).catch(restoreButton);
+  };
+
+  var bookingPhone = document.querySelector("#modalBookingForm [name='phone']");
+  if (bookingPhone) {
+    bookingPhone.addEventListener("input", function () {
+      var digits = phoneDigits(bookingPhone.value);
+      bookingPhone.value = digits ? phoneMask(digits) : "";
+      validateBookingPhone(bookingPhone);
+    });
+    bookingPhone.addEventListener("blur", function () {
+      validateBookingPhone(bookingPhone);
+    });
+  }
+
+  function openUnifiedBooking(opener) {
+    if (typeof window.applyBookingPrefill === "function") {
+      window.applyBookingPrefill(bookingPresetFrom(opener));
+    }
+    if (opener.id === "discipline-modal-enroll" && typeof closeShturmModal === "function") {
+      closeShturmModal("modal-discipline");
+    }
+    if (typeof openShturmModal === "function") openShturmModal("modal-booking");
   }
 
   if (disciplineEnroll) {
     disciplineEnroll.addEventListener("click", function () {
-      if (typeof window.applyBookingPrefill === "function") {
-        window.applyBookingPrefill("", bookingDisciplineFrom(disciplineEnroll));
-      }
-      if (typeof closeShturmModal === "function") {
-        closeShturmModal("modal-discipline");
-      }
-      if (typeof openShturmModal === "function") {
-        openShturmModal("modal-booking");
-      }
+      openUnifiedBooking(disciplineEnroll);
     });
   }
 
   document.addEventListener("click", function (event) {
     var opener = event.target.closest("[data-open-booking]");
-    if (!opener || typeof openShturmModal !== "function") {
-      return;
-    }
+    if (!opener || typeof openShturmModal !== "function") return;
     event.preventDefault();
-    if (typeof window.applyBookingPrefill === "function") {
-      window.applyBookingPrefill(opener.getAttribute("data-hall") || "", bookingDisciplineFrom(opener));
-    }
-    openShturmModal("modal-booking");
+    openUnifiedBooking(opener);
   });
 
   document.addEventListener("click", function (event) {
@@ -529,6 +813,7 @@
   var fitRoot = document.querySelector(".fit");
   if (fitRoot) {
     var quizState = { who: "", goal: "", area: "" };
+    window.shturmQuizState = quizState;
     var quizStep = 1;
     var fitResult = fitRoot.querySelector(".fit__result");
     var fitBack = fitRoot.querySelector(".fit__back");
