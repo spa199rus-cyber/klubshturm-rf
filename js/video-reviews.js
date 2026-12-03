@@ -92,7 +92,7 @@ window.SHTURM_VIDEO_REVIEWS = [
       "&hd=2";
     return (
       '<div class="video-reviews__frame video-review-player">' +
-        '<iframe src="' + escapeHtml(src) + '" title="' + escapeHtml(item.title) + '" allow="autoplay; encrypted-media; fullscreen; picture-in-picture; screen-wake-lock;" allowfullscreen loading="lazy"></iframe>' +
+        '<iframe src="' + escapeHtml(src) + '" title="' + escapeHtml(item.title) + '" allow="autoplay; encrypted-media; fullscreen; picture-in-picture; screen-wake-lock;" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>' +
       "</div>"
     );
   }
