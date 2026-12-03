@@ -54,6 +54,14 @@ window.SHTURM_VIDEO_REVIEWS = [
     branch: "belyaevo",
     branchLabel: "Беляево",
     title: "Отзыв ученика • Беляево"
+  },
+  {
+    oid: "-75955338",
+    clipId: "456240621",
+    url: "https://vkvideo.ru/clip-75955338_456240621",
+    branch: "chertanovo",
+    branchLabel: "Чертаново",
+    title: "Живой отзыв • Чертаново"
   }
 ];
 
