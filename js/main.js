@@ -981,3 +981,42 @@
     }, 150);
   });
 })();
+
+(function initFirstPath() {
+  var root = document.getElementById("first-path");
+  if (!root) {
+    return;
+  }
+
+  var selects = root.querySelectorAll("[data-first-path-select]");
+  if (!selects.length) {
+    return;
+  }
+
+  var hoverQuery = window.matchMedia("(hover: hover) and (pointer: fine)");
+
+  function activate(btn) {
+    selects.forEach(function (item) {
+      var step = item.closest("[data-first-path-step]");
+      var on = item === btn;
+      item.setAttribute("aria-pressed", on ? "true" : "false");
+      if (step) {
+        step.classList.toggle("is-active", on);
+      }
+    });
+  }
+
+  selects.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      activate(btn);
+    });
+    btn.addEventListener("mouseenter", function () {
+      if (hoverQuery.matches) {
+        activate(btn);
+      }
+    });
+    btn.addEventListener("focus", function () {
+      activate(btn);
+    });
+  });
+})();
