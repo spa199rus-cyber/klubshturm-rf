@@ -21,7 +21,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700&family=Sofia+Sans+Condensed:wght@700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css?v=20261207b">
+  <link rel="stylesheet" href="css/styles.css?v=20261208a">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -92,7 +92,13 @@
         </a>
         <nav class="nav" id="site-nav" aria-label="Разделы">
           <a href="index.html#about">О клубе</a>
-          <a href="index.html#directions">Направления</a>
+          <div class="nav__drop">
+          <a href="index.html#directions" aria-haspopup="true" aria-expanded="false">Направления</a>
+          <div class="nav__panel" role="menu">
+            <a href="dlya-devushek.html" role="menuitem">Для девушек</a>
+            <a href="deti.html" role="menuitem">Детские секции</a>
+          </div>
+        </div>
           <a href="index.html#prices">Цены</a>
           <a href="index.html#gyms">Залы</a>
           <a href="#contacts">Контакты</a>
@@ -118,7 +124,7 @@
           <span class="visually-hidden">Меню</span>
         </button>
       </header>
-      <img class="hero__photo" src="assets/bg1.webp" alt="">
+      <img class="hero__photo hero__photo--face hero__photo--boevoe" src="images/sambo.webp" alt="Боевое самбо: удар и бросок в клубе ШТУРМ">
       <div class="hero__shade" aria-hidden="true"></div>
       <p class="hero__intro">Это не спортивное самбо. Здесь после удара можно войти в захват, бросить и закончить в партере.</p>
       <div class="hero__content">
@@ -157,8 +163,8 @@
         <h2 class="sport-title">Чем отличается от спортивного самбо</h2>
             <p>Спортивное и классическое самбо в «ШТУРМЕ» — борьба в куртке без ударов. Боевое самбо соединяет три дистанции: кулаки и ноги в стойке, бросок и болевой или удержание на ковре. Правила другие, экипировка другая, и новичка не бросают сразу в полный бой. Если нужна только бросковая борьба, начните со страницы самбо.</p><h2 class="sport-title">Кому подходит и как проходит занятие</h2>
             <p>Направление для тех, кто хочет прикладную связку «ударил — вошёл — бросил», а не отдельно бокс или отдельно борьбу. Тренировка: разминка, ударные комбинации, вход в клинч, учебный бросок и контроль в партере. Контакт дозируют. Детские группы занимаются по той же логике, без взрослого спарринга.</p>
-        <figure class="sport-photo">
-          <img src="assets/dir-sambo.webp" alt="Тренировка боевого самбо" loading="lazy" decoding="async">
+        <figure class="sport-photo sport-photo--boevoe">
+          <img src="images/sambo.webp" alt="Тренировка боевого самбо в клубе ШТУРМ" loading="lazy" decoding="async">
         </figure>
         
       </div>
@@ -212,9 +218,6 @@
             <button type="button" class="first-path__hit" data-first-path-select aria-pressed="true">
               <span class="first-path__num" aria-hidden="true">01</span>
               <span class="first-path__icon" aria-hidden="true"><i data-lucide="door-open"></i></span>
-              <span class="first-path__media">
-                <img src="assets/gym-belyaevo.webp" alt="Вход в зал клуба ШТУРМ" loading="lazy" decoding="async">
-              </span>
               <span class="first-path__body">
                 <span class="first-path__name">Вход в зал и знакомство</span>
                 <span class="first-path__text">Спокойная встреча, раздевалка и короткое уточнение задачи: для себя, для ребёнка, форма или самооборона.</span>
@@ -224,10 +227,7 @@
           <li class="first-path__step" data-first-path-step>
             <button type="button" class="first-path__hit" data-first-path-select aria-pressed="false">
               <span class="first-path__num" aria-hidden="true">02</span>
-              <span class="first-path__icon" aria-hidden="true"><i data-lucide="activity"></i></span>
-              <span class="first-path__media">
-                <img src="assets/about-1.webp" alt="Разминка и базовая техника в зале ШТУРМ" loading="lazy" decoding="async">
-              </span>
+              <span class="first-path__icon" aria-hidden="true"><i data-lucide="person-standing"></i></span>
               <span class="first-path__body">
                 <span class="first-path__name">Разминка и базовая техника</span>
                 <span class="first-path__text">Адаптируем нагрузку и ставим базу в комфортном темпе — без жёстких спаррингов в первый день для новичков.</span>
@@ -237,10 +237,7 @@
           <li class="first-path__step" data-first-path-step>
             <button type="button" class="first-path__hit" data-first-path-select aria-pressed="false">
               <span class="first-path__num" aria-hidden="true">03</span>
-              <span class="first-path__icon" aria-hidden="true"><i data-lucide="layout-list"></i></span>
-              <span class="first-path__media">
-                <img src="assets/gym-kids.webp" alt="Подбор удобного формата тренировок в ШТУРМ" loading="lazy" decoding="async">
-              </span>
+              <span class="first-path__icon" aria-hidden="true"><i data-lucide="layers"></i></span>
               <span class="first-path__body">
                 <span class="first-path__name">Подбор удобного формата</span>
                 <span class="first-path__text">Определяем, что лучше подходит: группа, направление, персональная работа или детский зал.</span>
@@ -251,9 +248,6 @@
             <button type="button" class="first-path__hit" data-first-path-select aria-pressed="false">
               <span class="first-path__num" aria-hidden="true">04</span>
               <span class="first-path__icon" aria-hidden="true"><i data-lucide="calendar-check"></i></span>
-              <span class="first-path__media">
-                <img src="assets/about-2.webp" alt="Регулярный график тренировок по абонементу" loading="lazy" decoding="async">
-              </span>
               <span class="first-path__body">
                 <span class="first-path__name">Переход на абонемент и регулярный график</span>
                 <span class="first-path__text">Фиксируем системный ритм 2–3 раза в неделю для устойчивого результата — вместо случайных разовых визитов.</span>
@@ -781,6 +775,6 @@
 </script>
 <!-- ==================== КОНЕЦ СЕКЦИИ КОНТАКТЫ И ПОДВАЛ ==================== -->
 
-<script src="js/main.js?v=20261207b"></script>
+<script src="js/main.js?v=20261208a"></script>
 </body>
 </html>

@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700&family=Sofia+Sans+Condensed:wght@700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css?v=20261206r">
+  <link rel="stylesheet" href="css/styles.css?v=20261208a">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -163,7 +163,13 @@
         </a>
         <nav class="nav" id="site-nav" aria-label="Разделы">
           <a href="index.html#about">О клубе</a>
-          <a href="index.html#directions">Направления</a>
+          <div class="nav__drop">
+          <a href="index.html#directions" aria-haspopup="true" aria-expanded="false">Направления</a>
+          <div class="nav__panel" role="menu">
+            <a href="dlya-devushek.html" role="menuitem">Для девушек</a>
+            <a href="deti.html" role="menuitem">Детские секции</a>
+          </div>
+        </div>
           <a href="index.html#prices">Цены</a>
           <a href="index.html#gyms">Залы</a>
           <a href="#contacts">Контакты</a>
@@ -235,6 +241,7 @@
           <p>Взрослый зал, 330 м², открыт в 2014 году: ул. Миклухо-Маклая, д. 18, корп. 3, −2 этаж. От метро «Беляево» около 5 минут пешком.</p>
           <p>Отдельный детский зал, 120 м², тоже с 2014 года: ул. Профсоюзная, д. 112, 3 этаж. Сюда удобно дойти от метро «Беляево» или «Коньково».</p>
           <p>В обоих залах идут бокс, кикбоксинг, самбо, ММА, детское каратэ, тайский бокс, силовая выносливость, женский бокс, женский кикбоксинг, грепплинг / джиу-джитсу, боевое самбо, самооборона и крав-мага. Детские группы занимаются отдельно, на Профсоюзной, по тем же дисциплинам.</p>
+          <p>Отдельные страницы форматов: <a href="deti.html">детские секции</a> и <a href="dlya-devushek.html">тренировки для девушек</a> — с акцентом на абонемент и регулярный график.</p>
           <p>Абонементы — от 9 000 ₽ (основной формат регулярных тренировок). Персональные тренировки — от 3 500 ₽. Разовое занятие — 1 500 ₽, если нужно один раз посмотреть зал.</p>
           <div class="gyms__branch-actions">
             <a class="btn-cta btn-cta--line" href="https://yandex.ru/maps/?rtext=~%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C%20%D1%83%D0%BB%D0%B8%D1%86%D0%B0%20%D0%9C%D0%B8%D0%BA%D0%BB%D1%83%D1%85%D0%BE-%D0%9C%D0%B0%D0%BA%D0%BB%D0%B0%D1%8F%2C%20%D0%B4%D0%BE%D0%BC%2018%2C%20%D0%BA%D0%BE%D1%80%D0%BF%D1%83%D1%81%203&amp;rtt=mt" target="_blank" rel="noopener noreferrer">Маршрут до взрослого зала</a>
@@ -1111,6 +1118,6 @@
 </script>
 <script src="js/hall-gallery.js?v=20261202c"></script>
 <script src="js/video-reviews.js?v=20261204"></script>
-<script src="js/main.js?v=20261206r"></script>
+<script src="js/main.js?v=20261208a"></script>
 </body>
 </html>
