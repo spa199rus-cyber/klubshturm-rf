@@ -922,3 +922,62 @@
     });
   }
 })();
+
+(function () {
+  var cards = document.querySelectorAll(".ymaps-review");
+  if (!cards.length) {
+    return;
+  }
+
+  function measureShort(card) {
+    var wrap = card.querySelector(".ymaps-review__text-wrap");
+    var text = card.querySelector(".ymaps-review__text");
+    if (!wrap || !text) {
+      return;
+    }
+    var wasExpanded = card.classList.contains("is-expanded");
+    card.classList.remove("is-expanded", "is-short");
+    var overflows = text.scrollHeight > wrap.clientHeight + 1;
+    card.classList.toggle("is-short", !overflows);
+    if (wasExpanded) {
+      card.classList.add("is-expanded");
+    }
+  }
+
+  function setExpanded(card, open) {
+    var toggle = card.querySelector(".ymaps-review__toggle");
+    card.classList.toggle("is-expanded", open);
+    if (toggle) {
+      toggle.setAttribute("aria-expanded", open ? "true" : "false");
+      toggle.textContent = open ? "Свернуть" : "Читать полностью";
+    }
+  }
+
+  cards.forEach(function (card) {
+    var toggle = card.querySelector(".ymaps-review__toggle");
+    var wrap = card.querySelector(".ymaps-review__text-wrap");
+    measureShort(card);
+
+    if (toggle) {
+      toggle.addEventListener("click", function () {
+        setExpanded(card, !card.classList.contains("is-expanded"));
+      });
+    }
+
+    if (wrap) {
+      wrap.addEventListener("click", function () {
+        if (!card.classList.contains("is-expanded")) {
+          setExpanded(card, true);
+        }
+      });
+    }
+  });
+
+  var resizeTimer;
+  window.addEventListener("resize", function () {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(function () {
+      cards.forEach(measureShort);
+    }, 150);
+  });
+})();
