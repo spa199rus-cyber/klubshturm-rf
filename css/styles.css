@@ -4141,43 +4141,62 @@ body.hall-lightbox-open {
     linear-gradient(160deg, var(--gold-18), var(--color-surface) 46%),
     var(--color-surface);
   color: var(--color-text);
-  text-decoration: none;
   box-shadow: var(--card-glow);
   transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
 }
 
 .club-videos__card:hover,
-.club-videos__card:focus-visible {
+.club-videos__card:focus-within {
   border-color: var(--color-gold-light);
   box-shadow: var(--card-glow-hot);
   transform: translateY(-2px);
-  outline: none;
 }
 
-.club-videos__preview {
-  display: grid;
-  place-items: center;
+.club-videos__frame {
+  position: relative;
+  width: 100%;
   aspect-ratio: 16 / 9;
-  background:
-    radial-gradient(circle at center, color-mix(in srgb, var(--color-gold) 22%, transparent), transparent 58%),
-    linear-gradient(145deg, #101318 0%, #090B0E 100%);
+  overflow: hidden;
+  background: var(--color-surface);
   border-bottom: 1px solid color-mix(in srgb, var(--color-bronze) 42%, transparent);
 }
 
-.club-videos__preview i,
-.club-videos__preview svg {
-  width: 2.35rem;
-  height: 2.35rem;
-  color: var(--color-gold-light);
-  stroke: currentColor;
-  fill: color-mix(in srgb, var(--color-gold) 18%, transparent);
+.club-videos__frame iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: var(--color-surface);
+  object-fit: cover;
+  object-position: center 28%;
+  transform: scale(1.14);
+  transform-origin: center 28%;
+  transition: transform 0.25s ease;
 }
 
-.club-videos__meta {
+.club-videos__frame:hover iframe,
+.club-videos__frame:focus-within iframe {
+  transform: scale(1);
+}
+
+.club-videos__link {
   display: flex;
   flex-direction: column;
   gap: 0.35rem;
   padding: 1rem 1.05rem 1.15rem;
+  color: inherit;
+  text-decoration: none;
+}
+
+.club-videos__link:hover .club-videos__label,
+.club-videos__link:focus-visible .club-videos__label {
+  color: var(--color-gold-light);
+}
+
+.club-videos__link:focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: -2px;
 }
 
 .club-videos__label {
@@ -4228,7 +4247,7 @@ body.hall-lightbox-open {
     gap: 12px;
   }
 
-  .club-videos__meta {
+  .club-videos__link {
     padding: 0.85rem 0.8rem 0.95rem;
   }
 
@@ -4241,7 +4260,7 @@ body.hall-lightbox-open {
   }
 
   .club-videos__card:hover,
-  .club-videos__card:focus-visible {
+  .club-videos__card:focus-within {
     transform: none;
   }
 }
