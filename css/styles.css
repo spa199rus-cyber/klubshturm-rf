@@ -2994,6 +2994,28 @@ a.dir-card {
   width: 100%;
   max-height: 460px;
   object-fit: cover;
+  object-position: 50% 20%;
+}
+
+.sport-photo--people img {
+  object-fit: cover;
+  object-position: 50% 20%;
+}
+
+.hero__photo--face {
+  object-fit: cover;
+  object-position: 50% 18%;
+}
+
+@media (max-width: 768px) {
+  .hero__photo--face {
+    object-position: 50% 15%;
+  }
+
+  .sport-photo img,
+  .sport-photo--people img {
+    object-position: 50% 15%;
+  }
 }
 
 .sport-women {
