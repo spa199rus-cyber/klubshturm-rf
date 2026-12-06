@@ -3438,7 +3438,9 @@ body.hall-lightbox-open {
 }
 
 .first-path__step {
+  display: flex;
   min-width: 0;
+  height: 100%;
 }
 
 .first-path__hit {
@@ -3448,6 +3450,7 @@ body.hall-lightbox-open {
   gap: 0.85rem;
   align-items: start;
   width: 100%;
+  height: 100%;
   min-height: 100%;
   margin: 0;
   padding: 1.1rem;
@@ -3515,11 +3518,16 @@ body.hall-lightbox-open {
   transition: border-color 0.18s ease, color 0.18s ease, transform 0.18s ease;
 }
 
-.first-path__step.is-active .first-path__icon,
-.first-path__hit:hover .first-path__icon {
+.first-path__hit:hover .first-path__icon,
+.first-path__hit:focus-visible .first-path__icon {
   border-color: var(--color-gold-light);
   color: var(--color-gold);
   transform: scale(1.04);
+}
+
+.first-path__step.is-active .first-path__icon {
+  border-color: var(--color-gold-light);
+  color: var(--color-gold);
 }
 
 .first-path__icon .icon,
@@ -3543,6 +3551,8 @@ body.hall-lightbox-open {
   flex-direction: column;
   gap: 0.35rem;
   min-width: 0;
+  width: 100%;
+  height: 100%;
   padding-top: 0.2rem;
 }
 
@@ -3557,6 +3567,7 @@ body.hall-lightbox-open {
   color: var(--color-text);
   font-size: 0.94rem;
   line-height: 1.5;
+  flex: 1 1 auto;
 }
 
 .first-path__actions {
@@ -3577,6 +3588,7 @@ body.hall-lightbox-open {
 @media (min-width: 900px) {
   .first-path__steps {
     grid-template-columns: repeat(4, minmax(0, 1fr));
+    align-items: stretch;
     gap: 1rem;
     position: relative;
   }
@@ -3599,13 +3611,20 @@ body.hall-lightbox-open {
 
   .first-path__hit {
     grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto minmax(0, 1fr);
     grid-template-areas:
       "num"
       "icon"
       "body";
     justify-items: start;
+    align-content: stretch;
     gap: 0.95rem;
     padding: 1.2rem;
+  }
+
+  .first-path__num,
+  .first-path__icon {
+    align-self: start;
   }
 
   .first-path__icon {
@@ -3619,8 +3638,12 @@ body.hall-lightbox-open {
     height: 1.75rem;
   }
 
+  .first-path__name {
+    min-height: calc(1.3em * 3);
+  }
+
   .first-path__hit:hover,
-  .first-path__step.is-active .first-path__hit {
+  .first-path__hit:focus-visible {
     transform: translateY(-3px);
   }
 }
