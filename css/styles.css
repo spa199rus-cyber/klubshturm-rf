@@ -3080,7 +3080,7 @@ a.dir-card {
 }
 
 .hero__photo--devushki {
-  object-position: 50% 62%;
+  object-position: 50% 20%;
 }
 
 @media (max-width: 768px) {
@@ -3168,7 +3168,7 @@ a.dir-card {
   }
 
   .hero__photo--devushki {
-    object-position: 50% 58%;
+    object-position: 50% 18%;
   }
 }
 
