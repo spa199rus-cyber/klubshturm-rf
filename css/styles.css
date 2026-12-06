@@ -229,63 +229,6 @@ button {
   font-weight: 700;
 }
 
-.nav__drop {
-  position: relative;
-}
-
-.nav__drop > a {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.28rem;
-}
-
-.nav__drop > a::after {
-  content: "";
-  width: 0.42rem;
-  height: 0.42rem;
-  border-right: 1.5px solid currentColor;
-  border-bottom: 1.5px solid currentColor;
-  transform: translateY(-0.1rem) rotate(45deg);
-  opacity: 0.8;
-}
-
-.nav__panel {
-  display: none;
-  position: absolute;
-  top: calc(100% + 0.55rem);
-  left: 50%;
-  z-index: 8;
-  min-width: 13.5rem;
-  padding: 0.4rem;
-  border: 1px solid var(--bronze-50);
-  border-radius: 0.85rem;
-  background: color-mix(in srgb, var(--color-bg) 94%, transparent);
-  box-shadow: var(--shadow-menu);
-  transform: translateX(-50%);
-}
-
-.nav__panel a {
-  display: block;
-  padding: 0.7rem 0.85rem;
-  border-radius: 0.55rem;
-  font-size: 0.92rem;
-  font-weight: 600;
-  text-shadow: none;
-  white-space: nowrap;
-}
-
-.nav__panel a:hover {
-  background: var(--text-08);
-  color: var(--color-gold-light);
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .nav__drop:hover .nav__panel,
-  .nav__drop:focus-within .nav__panel {
-    display: block;
-  }
-}
-
 .nav__call {
   display: none;
 }
@@ -822,31 +765,6 @@ button {
 
   .nav a.is-active {
     color: var(--color-gold);
-  }
-
-  .nav__drop {
-    display: flex;
-    flex-direction: column;
-  }
-
-  .nav__drop > a {
-    width: 100%;
-  }
-
-  .nav__drop > a::after {
-    margin-left: auto;
-  }
-
-  .nav__panel {
-    display: flex;
-    flex-direction: column;
-    position: static;
-    min-width: 0;
-    margin: 0.15rem 0 0.35rem;
-    padding: 0.25rem;
-    transform: none;
-    background: color-mix(in srgb, var(--color-bg) 55%, transparent);
-    box-shadow: none;
   }
 
   .nav__call {
@@ -3079,25 +2997,21 @@ a.dir-card {
   object-position: 50% 18%;
 }
 
-/* Page-specific framing: cut ceiling / keep people in frame */
+/* Page-specific framing: faces/heads in upper-middle crop */
 .hero__photo--kick {
-  object-position: 48% 58%;
+  object-position: 48% 44%;
 }
 
 .sport-photo--kick-process img {
-  object-position: 50% 68%;
+  object-position: 50% 42%;
 }
 
 .sport-photo--kick-halls img {
-  object-position: 50% 62%;
+  object-position: 50% 40%;
 }
 
 .hero__photo--sambo {
   object-position: 50% 48%;
-}
-
-.sport-photo--sambo-process img {
-  object-position: 42% 62%;
 }
 
 .sport-photo--sambo-halls img {
@@ -3105,43 +3019,35 @@ a.dir-card {
 }
 
 .hero__photo--mma {
-  object-position: 50% 62%;
+  object-position: 50% 48%;
 }
 
 .sport-photo--mma-process img {
   object-position: 50% 42%;
 }
 
-.sport-photo--mma-halls img {
-  object-position: 50% 58%;
-}
-
-.sport-photo--karate-process img {
-  object-position: 48% 72%;
-}
-
 .hero__photo--thai {
-  object-position: 48% 60%;
+  object-position: 48% 32%;
 }
 
 .sport-photo--thai-process img {
-  object-position: 50% 62%;
+  object-position: 50% 34%;
 }
 
 .sport-photo--thai-halls img {
-  object-position: 50% 58%;
+  object-position: 50% 34%;
 }
 
 .hero__photo--grappling {
-  object-position: 50% 58%;
+  object-position: 50% 40%;
 }
 
 .sport-photo--grappling-process img {
-  object-position: 50% 55%;
+  object-position: 50% 32%;
 }
 
 .sport-photo--grappling-halls img {
-  object-position: 50% 52%;
+  object-position: 50% 30%;
 }
 
 .hero__photo--boevoe {
@@ -3160,43 +3066,39 @@ a.dir-card {
   object-position: 48% 48%;
 }
 
-.sport-photo--samo-halls img {
-  object-position: 50% 55%;
+.hero__photo--krav {
+  object-position: 50% 28%;
 }
 
 .sport-photo--krav img {
   object-fit: cover;
-  object-position: 50% 42%;
+  object-position: 50% 28%;
 }
 
 @media (max-width: 768px) {
   .hero__photo--face {
-    object-position: 50% 15%;
+    object-position: 50% 22%;
   }
 
   .sport-photo img,
   .sport-photo--people img {
-    object-position: 50% 15%;
+    object-position: 50% 22%;
   }
 
   .hero__photo--kick {
-    object-position: 48% 52%;
+    object-position: 48% 40%;
   }
 
   .sport-photo--kick-process img {
-    object-position: 50% 60%;
+    object-position: 50% 38%;
   }
 
   .sport-photo--kick-halls img {
-    object-position: 50% 55%;
+    object-position: 50% 36%;
   }
 
   .hero__photo--sambo {
     object-position: 50% 42%;
-  }
-
-  .sport-photo--sambo-process img {
-    object-position: 40% 55%;
   }
 
   .sport-photo--sambo-halls img {
@@ -3204,37 +3106,29 @@ a.dir-card {
   }
 
   .hero__photo--mma {
-    object-position: 50% 55%;
+    object-position: 50% 45%;
   }
 
   .sport-photo--mma-process img {
     object-position: 50% 38%;
   }
 
-  .sport-photo--mma-halls img {
-    object-position: 50% 52%;
-  }
-
-  .sport-photo--karate-process img {
-    object-position: 48% 65%;
-  }
-
   .hero__photo--thai {
-    object-position: 48% 52%;
+    object-position: 48% 28%;
   }
 
   .sport-photo--thai-process img,
   .sport-photo--thai-halls img {
-    object-position: 50% 55%;
+    object-position: 50% 30%;
   }
 
   .hero__photo--grappling {
-    object-position: 50% 52%;
+    object-position: 50% 36%;
   }
 
   .sport-photo--grappling-process img,
   .sport-photo--grappling-halls img {
-    object-position: 50% 48%;
+    object-position: 50% 28%;
   }
 
   .hero__photo--boevoe {
@@ -3253,12 +3147,12 @@ a.dir-card {
     object-position: 48% 42%;
   }
 
-  .sport-photo--samo-halls img {
-    object-position: 50% 48%;
+  .hero__photo--krav {
+    object-position: 50% 24%;
   }
 
   .sport-photo--krav img {
-    object-position: 50% 38%;
+    object-position: 50% 24%;
   }
 }
 

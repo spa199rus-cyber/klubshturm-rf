@@ -21,7 +21,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700&family=Sofia+Sans+Condensed:wght@700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css?v=20261208a">
+  <link rel="stylesheet" href="css/styles.css?v=20261208b">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -100,13 +100,7 @@
         </a>
         <nav class="nav" id="site-nav" aria-label="Разделы">
           <a href="index.html#about">О клубе</a>
-          <div class="nav__drop">
-          <a href="index.html#directions" aria-haspopup="true" aria-expanded="false">Направления</a>
-          <div class="nav__panel" role="menu">
-            <a href="dlya-devushek.html" role="menuitem">Для девушек</a>
-            <a href="deti.html" role="menuitem">Детские секции</a>
-          </div>
-        </div>
+          <a href="index.html#directions">Направления</a>
           <a href="index.html#prices">Цены</a>
           <a href="index.html#gyms">Залы</a>
           <a href="#contacts">Контакты</a>
@@ -254,7 +248,7 @@
           <li class="first-path__step is-active" data-first-path-step>
             <button type="button" class="first-path__hit" data-first-path-select aria-pressed="true">
               <span class="first-path__num" aria-hidden="true">01</span>
-              <span class="first-path__icon" aria-hidden="true"><i data-lucide="door-open"></i></span>
+              <span class="first-path__icon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 4h3a2 2 0 0 1 2 2v14"/><path d="M2 20h3"/><path d="M13 20h9"/><path d="M10 12v.01"/><path d="M13 4.562v16.157a1 1 0 0 1-1.242.97L5 20V5.562a2 2 0 0 1 1.515-1.94l4-1A2 2 0 0 1 13 4.561Z"/></svg></span>
               <span class="first-path__body">
                 <span class="first-path__name">Вход в зал и знакомство</span>
                 <span class="first-path__text">Спокойная встреча, раздевалка и короткое уточнение задачи: для себя, для ребёнка, форма или самооборона.</span>
@@ -264,7 +258,7 @@
           <li class="first-path__step" data-first-path-step>
             <button type="button" class="first-path__hit" data-first-path-select aria-pressed="false">
               <span class="first-path__num" aria-hidden="true">02</span>
-              <span class="first-path__icon" aria-hidden="true"><i data-lucide="person-standing"></i></span>
+              <span class="first-path__icon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="1"/><path d="m9 20 3-6 3 6"/><path d="m6 8 6 2 6-2"/><path d="M12 10v4"/></svg></span>
               <span class="first-path__body">
                 <span class="first-path__name">Разминка и базовая техника</span>
                 <span class="first-path__text">Адаптируем нагрузку и ставим базу в комфортном темпе — без жёстких спаррингов в первый день для новичков.</span>
@@ -274,7 +268,7 @@
           <li class="first-path__step" data-first-path-step>
             <button type="button" class="first-path__hit" data-first-path-select aria-pressed="false">
               <span class="first-path__num" aria-hidden="true">03</span>
-              <span class="first-path__icon" aria-hidden="true"><i data-lucide="layers"></i></span>
+              <span class="first-path__icon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></svg></span>
               <span class="first-path__body">
                 <span class="first-path__name">Подбор удобного формата</span>
                 <span class="first-path__text">Определяем, что лучше подходит: группа, направление, персональная работа или детский зал.</span>
@@ -284,7 +278,7 @@
           <li class="first-path__step" data-first-path-step>
             <button type="button" class="first-path__hit" data-first-path-select aria-pressed="false">
               <span class="first-path__num" aria-hidden="true">04</span>
-              <span class="first-path__icon" aria-hidden="true"><i data-lucide="calendar-check"></i></span>
+              <span class="first-path__icon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="m9 16 2 2 4-4"/></svg></span>
               <span class="first-path__body">
                 <span class="first-path__name">Переход на абонемент и регулярный график</span>
                 <span class="first-path__text">Фиксируем системный ритм 2–3 раза в неделю для устойчивого результата — вместо случайных разовых визитов.</span>
@@ -797,6 +791,7 @@
   </div>
 </div>
 
+<script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
 <script>
   function openShturmModal(id) {
     var el = document.getElementById(id);
@@ -813,6 +808,6 @@
 <!-- ==================== КОНЕЦ СЕКЦИИ КОНТАКТЫ И ПОДВАЛ ==================== -->
 
 
-<script src="js/main.js?v=20261208a"></script>
+<script src="js/main.js?v=20261208b"></script>
 </body>
 </html>
