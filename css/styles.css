@@ -3617,6 +3617,7 @@ body.hall-lightbox-open {
       "icon"
       "body";
     justify-items: start;
+    align-items: stretch;
     align-content: stretch;
     gap: 0.95rem;
     padding: 1.2rem;
