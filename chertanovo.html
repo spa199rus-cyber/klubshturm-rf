@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700&family=Sofia+Sans+Condensed:wght@700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css?v=20261206g">
+  <link rel="stylesheet" href="css/styles.css?v=20261209a">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -197,11 +197,26 @@
           <p>Отдельные страницы форматов: <a href="deti.html">детские секции</a> и <a href="dlya-devushek.html">тренировки для девушек</a> — с акцентом на абонемент и регулярный график.</p>
           <p>Абонементы — от 9 000 ₽ (основной формат регулярных тренировок). Персональные тренировки — от 3 500 ₽. Разовое занятие — 1 500 ₽, если нужно один раз посмотреть зал.</p>
           <div class="gyms__branch-actions">
-            <a class="btn-cta btn-cta--line" href="https://yandex.ru/maps/?rtext=~%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C%20%D1%83%D0%BB%D0%B8%D1%86%D0%B0%20%D0%90%D0%B7%D0%BE%D0%B2%D1%81%D0%BA%D0%B0%D1%8F%2C%20%D0%B4%D0%BE%D0%BC%2032&amp;rtt=mt" target="_blank" rel="noopener noreferrer">Построить маршрут в Яндекс.Картах</a>
             <button class="btn-cta" type="button" data-open-booking data-hall="Чертаново (ул. Азовская, 32)">Записаться в этот зал</button>
             <a class="btn-cta" href="index.html#gyms">Все 5 залов сети «ШТУРМ»</a>
           </div>
         </article>
+        <div class="route-widget" data-route-widget data-halls="chertanovo" data-hall="chertanovo">
+          <div class="route-widget__halls" role="group" aria-label="Зал"></div>
+          <div class="route-widget__modes" role="group" aria-label="Способ пути">
+            <button class="route-widget__mode" type="button" data-route-mode="auto" aria-pressed="false">На машине</button>
+            <button class="route-widget__mode" type="button" data-route-mode="mt" aria-pressed="false">Общественным транспортом</button>
+            <button class="route-widget__mode is-active" type="button" data-route-mode="pd" aria-pressed="true">Пешком</button>
+          </div>
+          <div class="route-widget__origin">
+            <button class="route-widget__origin-btn is-active" type="button" data-route-from="metro" aria-pressed="true">От метро</button>
+            <button class="route-widget__origin-btn" type="button" data-route-from="geo" aria-pressed="false">От моего местоположения</button>
+          </div>
+          <p class="route-widget__time" data-route-time>Пешком от метро «Чертановская» до ул. Азовская, д. 32. Время в минутах — на маршруте.</p>
+          <div class="route-widget__map">
+            <iframe class="gyms__map route-widget__frame" data-route-frame title="Маршрут до зала: Чертаново, пешком" loading="lazy"></iframe>
+          </div>
+        </div>
         <div class="hall-gallery" id="gallery-chertanovo">
           <h2 class="hall-gallery__title" id="gallery-chertanovo-title">Фото зала</h2>
           <div class="hall-gallery__grid">
@@ -969,5 +984,6 @@
 <script src="js/hall-gallery.js?v=20261202c"></script>
 <script src="js/video-reviews.js?v=20261204"></script>
 <script src="js/main.js?v=20261206g"></script>
+<script src="js/route-widget.js?v=20261209a"></script>
 </body>
 </html>
