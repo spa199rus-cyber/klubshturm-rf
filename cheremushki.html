@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700&family=Sofia+Sans+Condensed:wght@700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css?v=20261212a">
+  <link rel="stylesheet" href="css/styles.css?v=20261212c">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -201,20 +201,52 @@
             <a class="btn-cta" href="index.html#gyms">Все 5 залов сети «ШТУРМ»</a>
           </div>
         </article>
-        <div class="route-widget" data-route-widget data-halls="cheremushki" data-hall="cheremushki">
-          <div class="route-widget__halls" role="group" aria-label="Зал"></div>
-          <div class="route-widget__modes" role="group" aria-label="Способ пути">
-            <button class="route-widget__mode" type="button" data-route-mode="auto" aria-pressed="false">На машине</button>
-            <button class="route-widget__mode" type="button" data-route-mode="mt" aria-pressed="false">Общественным транспортом</button>
-            <button class="route-widget__mode is-active" type="button" data-route-mode="pd" aria-pressed="true">Пешком</button>
+        <div class="way-block">
+          <div class="way-block__head">
+            <p class="way-block__kicker"><span class="way-block__dot" aria-hidden="true"></span>Маршрут</p>
+            <h2 class="way-block__title">Как пройти</h2>
+            <p class="way-block__lead">Общий зал на ул. Вавилова, д. 81, корп. 1. Время и расстояние в карточке считаются от метро «Профсоюзная» — на машине, общественным транспортом или пешком.</p>
           </div>
-          <div class="route-widget__origin">
-            <button class="route-widget__origin-btn is-active" type="button" data-route-from="metro" aria-pressed="true">От метро</button>
-            <button class="route-widget__origin-btn" type="button" data-route-from="geo" aria-pressed="false">От моего местоположения</button>
+          <div class="way-map" data-way data-lat="55.679397" data-lon="37.546263" data-from-lat="55.6795249" data-from-lon="37.5641484" data-from-label="от метро «Профсоюзная»" data-place="https://yandex.ru/maps/org/1734510915/" data-map-title="Маршрут до зала на ул. Вавилова, д. 81, корп. 1">
+            <div class="way-map__meta">
+              <p class="way-map__address">ул. Вавилова, д. 81, корп. 1</p>
+              <p class="way-map__stats" data-way-stats aria-live="polite">Считаем маршрут…</p>
+              <p class="way-map__from" data-way-from>от метро «Профсоюзная»</p>
+              <div class="way-map__actions">
+                <a class="way-map__open" data-way-open href="https://yandex.ru/maps/org/1734510915/" target="_blank" rel="noopener noreferrer">Открыть в Яндекс Картах</a>
+                <button class="way-map__geo" type="button" data-way-geo>От моего места</button>
+              </div>
+              <div class="way-routes" role="group" aria-label="Способ пути">
+                <button class="way-routes__btn is-active" type="button" data-way-mode="auto" aria-pressed="true">На машине</button>
+                <button class="way-routes__btn" type="button" data-way-mode="mt" aria-pressed="false">Общественным транспортом</button>
+                <button class="way-routes__btn" type="button" data-way-mode="pd" aria-pressed="false">Пешком</button>
+              </div>
+            </div>
+            <div class="way-map__frame">
+              <iframe class="way-map__view" data-way-frame title="Маршрут до зала на ул. Вавилова, д. 81, корп. 1" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
           </div>
-          <p class="route-widget__time" data-route-time>Пешком от метро «Профсоюзная» до ул. Вавилова, д. 81, корп. 1. Время в минутах — на маршруте.</p>
-          <div class="route-widget__map">
-            <iframe class="gyms__map route-widget__frame" data-route-frame title="Маршрут до зала: Черёмушки, пешком" loading="lazy"></iframe>
+          <div class="way-grid">
+            <article class="way-card">
+              <p class="way-card__role">Адрес</p>
+              <h3 class="way-card__title">Где находится зал</h3>
+              <p class="way-card__text">ул. Вавилова, д. 81, корп. 1, 1 этаж. Общий зал 300 м² в Ломоносовском районе, открыт в 2016 году.</p>
+            </article>
+            <article class="way-card">
+              <p class="way-card__role">Ориентиры</p>
+              <h3 class="way-card__title">Как узнать дом</h3>
+              <p class="way-card__text">Ближайшие станции метро — «Профсоюзная», «Новые Черёмушки» и «Университет». Нужный дом — корпус 1 на ул. Вавилова, зал на 1 этаже.</p>
+            </article>
+            <article class="way-card">
+              <p class="way-card__role">Как пройти</p>
+              <h3 class="way-card__title">От метро до 1 этажа</h3>
+              <p class="way-card__text">От метро «Профсоюзная», «Новые Черёмушки» или «Университет» дойдите до ул. Вавилова, д. 81, корп. 1. Зал — на первом этаже.</p>
+            </article>
+            <article class="way-card">
+              <p class="way-card__role">Режим работы</p>
+              <h3 class="way-card__title">Когда уточнить занятие</h3>
+              <p class="way-card__text">Занятия идут по расписанию групп. Администратор на телефоне <a href="tel:+74951811185">+7 (495) 181-11-85</a> по будням с 16:00 до 22:00. Регулярный формат — абонемент от 9 000 ₽, ритм 2–3 раза в неделю.</p>
+            </article>
           </div>
         </div>
         <div class="hall-gallery" id="gallery-cheremushki">
@@ -993,6 +1025,6 @@
 </script>
 <script src="js/hall-gallery.js?v=20261202c"></script>
 <script src="js/main.js?v=20261206g"></script>
-<script src="js/route-widget.js?v=20261209a"></script>
+<script src="js/route-widget.js?v=20261212b"></script>
 </body>
 </html>

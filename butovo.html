@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700&family=Sofia+Sans+Condensed:wght@700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css?v=20261212a">
+  <link rel="stylesheet" href="css/styles.css?v=20261212c">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -201,20 +201,52 @@
             <a class="btn-cta" href="index.html#gyms">Все 5 залов сети «ШТУРМ»</a>
           </div>
         </article>
-        <div class="route-widget" data-route-widget data-halls="butovo" data-hall="butovo">
-          <div class="route-widget__halls" role="group" aria-label="Зал"></div>
-          <div class="route-widget__modes" role="group" aria-label="Способ пути">
-            <button class="route-widget__mode" type="button" data-route-mode="auto" aria-pressed="false">На машине</button>
-            <button class="route-widget__mode" type="button" data-route-mode="mt" aria-pressed="false">Общественным транспортом</button>
-            <button class="route-widget__mode is-active" type="button" data-route-mode="pd" aria-pressed="true">Пешком</button>
+        <div class="way-block">
+          <div class="way-block__head">
+            <p class="way-block__kicker"><span class="way-block__dot" aria-hidden="true"></span>Маршрут</p>
+            <h2 class="way-block__title">Как пройти</h2>
+            <p class="way-block__lead">Общий зал на ул. Скобелевская, д. 22. Время и расстояние в карточке считаются от метро «Улица Скобелевская» — на машине, общественным транспортом или пешком.</p>
           </div>
-          <div class="route-widget__origin">
-            <button class="route-widget__origin-btn is-active" type="button" data-route-from="metro" aria-pressed="true">От метро</button>
-            <button class="route-widget__origin-btn" type="button" data-route-from="geo" aria-pressed="false">От моего местоположения</button>
+          <div class="way-map" data-way data-lat="55.5456437" data-lon="37.5544184" data-from-lat="55.5475712" data-from-lon="37.5537456" data-from-label="от метро «Улица Скобелевская»" data-place="https://yandex.ru/maps/org/63068344346/" data-map-title="Маршрут до зала на ул. Скобелевская, д. 22">
+            <div class="way-map__meta">
+              <p class="way-map__address">ул. Скобелевская, д. 22</p>
+              <p class="way-map__stats" data-way-stats aria-live="polite">Считаем маршрут…</p>
+              <p class="way-map__from" data-way-from>от метро «Улица Скобелевская»</p>
+              <div class="way-map__actions">
+                <a class="way-map__open" data-way-open href="https://yandex.ru/maps/org/63068344346/" target="_blank" rel="noopener noreferrer">Открыть в Яндекс Картах</a>
+                <button class="way-map__geo" type="button" data-way-geo>От моего места</button>
+              </div>
+              <div class="way-routes" role="group" aria-label="Способ пути">
+                <button class="way-routes__btn is-active" type="button" data-way-mode="auto" aria-pressed="true">На машине</button>
+                <button class="way-routes__btn" type="button" data-way-mode="mt" aria-pressed="false">Общественным транспортом</button>
+                <button class="way-routes__btn" type="button" data-way-mode="pd" aria-pressed="false">Пешком</button>
+              </div>
+            </div>
+            <div class="way-map__frame">
+              <iframe class="way-map__view" data-way-frame title="Маршрут до зала на ул. Скобелевская, д. 22" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
           </div>
-          <p class="route-widget__time" data-route-time>Пешком от метро «Улица Скобелевская» до ул. Скобелевская, д. 22. Время в минутах — на маршруте.</p>
-          <div class="route-widget__map">
-            <iframe class="gyms__map route-widget__frame" data-route-frame title="Маршрут до зала: Южное Бутово, пешком" loading="lazy"></iframe>
+          <div class="way-grid">
+            <article class="way-card">
+              <p class="way-card__role">Адрес</p>
+              <h3 class="way-card__title">Где находится зал</h3>
+              <p class="way-card__text">ул. Скобелевская, д. 22, 3 этаж. Общий зал около 300 м² в Южном Бутово, открыт в 2019 году.</p>
+            </article>
+            <article class="way-card">
+              <p class="way-card__role">Ориентиры</p>
+              <h3 class="way-card__title">Как узнать дом</h3>
+              <p class="way-card__text">Станция метро «Улица Скобелевская». Дом 22 по ул. Скобелевской, зал на 3 этаже.</p>
+            </article>
+            <article class="way-card">
+              <p class="way-card__role">Как пройти</p>
+              <h3 class="way-card__title">От метро до 3 этажа</h3>
+              <p class="way-card__text">От метро «Улица Скобелевская» дойдите до ул. Скобелевская, д. 22. Зал — на третьем этаже.</p>
+            </article>
+            <article class="way-card">
+              <p class="way-card__role">Режим работы</p>
+              <h3 class="way-card__title">Когда уточнить занятие</h3>
+              <p class="way-card__text">Занятия идут по расписанию групп. Администратор на телефоне <a href="tel:+74951811185">+7 (495) 181-11-85</a> по будням с 16:00 до 22:00. Регулярный формат — абонемент от 9 000 ₽, ритм 2–3 раза в неделю.</p>
+            </article>
           </div>
         </div>
         <div class="hall-gallery" id="gallery-butovo">
@@ -989,6 +1021,6 @@
 </script>
 <script src="js/hall-gallery.js?v=20261202c"></script>
 <script src="js/main.js?v=20261206g"></script>
-<script src="js/route-widget.js?v=20261209a"></script>
+<script src="js/route-widget.js?v=20261212b"></script>
 </body>
 </html>
