@@ -4314,18 +4314,33 @@ body.hall-lightbox-open {
   flex: 1 1 180px;
 }
 
+.route-widget__hall:hover,
+.route-widget__mode:hover,
+.route-widget__origin-btn:hover {
+  border-color: var(--color-gold);
+  color: var(--color-gold-light);
+}
+
 .route-widget__hall.is-active,
 .route-widget__mode.is-active,
 .route-widget__origin-btn.is-active {
   border-color: var(--color-gold);
-  background: color-mix(in srgb, var(--color-gold) 16%, var(--color-bg));
-  color: var(--color-text);
+  background: var(--color-gold);
+  color: var(--color-bg);
+}
+
+.route-widget__hall.is-active:hover,
+.route-widget__mode.is-active:hover,
+.route-widget__origin-btn.is-active:hover {
+  border-color: var(--color-gold-light);
+  background: var(--color-gold-light);
+  color: var(--color-bg);
 }
 
 .route-widget__hall:focus-visible,
 .route-widget__mode:focus-visible,
 .route-widget__origin-btn:focus-visible {
-  outline: 2px solid var(--color-gold);
+  outline: 2px solid var(--color-gold-light);
   outline-offset: 2px;
 }
 
@@ -4340,7 +4355,7 @@ body.hall-lightbox-open {
   width: 100%;
   min-width: 0;
   overflow: hidden;
-  border: 1px solid var(--color-bronze);
+  border: 1px solid var(--color-gold);
   border-radius: 12px;
   background: var(--color-surface);
 }
