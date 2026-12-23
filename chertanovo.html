@@ -30,7 +30,13 @@
     "@type": "SportsOrganization",
     "name": "Клуб единоборств «ШТУРМ»",
     "url": "https://xn--90ardftlfc7b.xn--p1ai/",
-    "telephone": "+7 (495) 181-11-85"
+    "telephone": "+7 (495) 181-11-85",
+    "sameAs": [
+      "https://t.me/shturm_team",
+      "https://vk.ru/fightclubsu",
+      "https://www.youtube.com/channel/UC04xkpuHN3rNOm131-8-FEw",
+      "https://vkvideo.ru/@fightclubsu"
+    ]
   },
   "address": {
     "@type": "PostalAddress",
@@ -728,6 +734,27 @@
   .shturm-footer-links a:hover {
     color: #C59348;
   }
+  .shturm-footer-aside {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+    max-width: 100%;
+  }
+  .shturm-footer-social {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: 20px;
+  }
+  .shturm-footer-social a {
+    color: #9CA3AF;
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .shturm-footer-social a:hover {
+    color: #C59348;
+  }
   .shturm-modal-backdrop {
     display: none;
     position: fixed;
@@ -771,6 +798,9 @@
   @media (max-width: 900px) {
     .shturm-contacts-grid {
       grid-template-columns: 1fr;
+    }
+    .shturm-footer-aside {
+      width: 100%;
     }
     .shturm-contacts-section {
       padding: 64px 0 32px;
@@ -852,13 +882,21 @@
         <div style="color: #FFFFFF; font-weight: 600; margin-bottom: 6px;">© 2026 Сеть клубов единоборств «ШТУРМ»</div>
         <div>Москва: Беляево • Черёмушки • Южное Бутово • Чертаново • Работаем с 2014 года</div>
       </div>
-      <div class="shturm-footer-links">
-        <a href="index.html#about">О клубе</a>
-        <a href="index.html#directions">Направления</a>
-        <a href="index.html#prices">Цены</a>
-        <a href="index.html#gyms">Залы и карта</a>
-        <button type="button" class="shturm-link-btn" style="color: #9CA3AF;" onclick="openShturmModal('modal-privacy')">Политика конфиденциальности</button>
-        <button type="button" class="shturm-link-btn" style="color: #9CA3AF;" onclick="openShturmModal('modal-consent')">Согласие на обработку ПДн</button>
+      <div class="shturm-footer-aside">
+        <div class="shturm-footer-links">
+          <a href="index.html#about">О клубе</a>
+          <a href="index.html#directions">Направления</a>
+          <a href="index.html#prices">Цены</a>
+          <a href="index.html#gyms">Залы и карта</a>
+          <button type="button" class="shturm-link-btn" style="color: #9CA3AF;" onclick="openShturmModal('modal-privacy')">Политика конфиденциальности</button>
+          <button type="button" class="shturm-link-btn" style="color: #9CA3AF;" onclick="openShturmModal('modal-consent')">Согласие на обработку ПДн</button>
+        </div>
+        <div class="shturm-footer-social">
+          <a href="https://t.me/shturm_team" target="_blank" rel="noopener noreferrer">Telegram</a>
+          <a href="https://vk.ru/fightclubsu" target="_blank" rel="noopener noreferrer">VK</a>
+          <a href="https://www.youtube.com/channel/UC04xkpuHN3rNOm131-8-FEw" target="_blank" rel="noopener noreferrer">YouTube</a>
+          <a href="https://vkvideo.ru/@fightclubsu" target="_blank" rel="noopener noreferrer">VK Video</a>
+        </div>
       </div>
     </footer>
   </div>
