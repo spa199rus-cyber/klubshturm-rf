@@ -62,6 +62,47 @@ window.SHTURM_VIDEO_REVIEWS = [
     branch: "chertanovo",
     branchLabel: "Чертаново",
     title: "Живой отзыв • Чертаново"
+  },
+  {
+    oid: "-75955338",
+    clipId: "456240634",
+    url: "https://vkvideo.ru/video-75955338_456240634",
+    branch: "butovo",
+    branchLabel: "Южное Бутово",
+    title: "Живой отзыв • Южное Бутово",
+    fit: "landscape"
+  },
+  {
+    oid: "-75955338",
+    clipId: "456240635",
+    url: "https://vkvideo.ru/clip-75955338_456240635",
+    branch: "butovo",
+    branchLabel: "Южное Бутово",
+    title: "Отзыв о тренировках • Южное Бутово"
+  },
+  {
+    oid: "-75955338",
+    clipId: "456240633",
+    url: "https://vkvideo.ru/clip-75955338_456240633",
+    branch: "chertanovo",
+    branchLabel: "Чертаново",
+    title: "Отзыв о тренировках • Чертаново"
+  },
+  {
+    oid: "-75955338",
+    clipId: "456240632",
+    url: "https://vkvideo.ru/clip-75955338_456240632",
+    branch: "chertanovo",
+    branchLabel: "Чертаново",
+    title: "Впечатления о клубе • Чертаново"
+  },
+  {
+    oid: "-75955338",
+    clipId: "456240631",
+    url: "https://vkvideo.ru/clip-75955338_456240631",
+    branch: "chertanovo",
+    branchLabel: "Чертаново",
+    title: "Отзыв ученика • Чертаново"
   }
 ];
 
@@ -90,8 +131,12 @@ window.SHTURM_VIDEO_REVIEWS = [
       "&id=" +
       String(item.clipId || "") +
       "&hd=2";
+    var frameClass = "video-reviews__frame video-review-player";
+    if (item.fit === "landscape") {
+      frameClass += " video-reviews__frame--landscape";
+    }
     return (
-      '<div class="video-reviews__frame video-review-player">' +
+      '<div class="' + frameClass + '">' +
         '<iframe src="' + escapeHtml(src) + '" title="' + escapeHtml(item.title) + '" allow="autoplay; encrypted-media; fullscreen; picture-in-picture; screen-wake-lock;" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>' +
       "</div>"
     );

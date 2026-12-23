@@ -3903,6 +3903,17 @@ body.hall-lightbox-open {
   transform: scale(1);
 }
 
+.video-reviews__frame--landscape iframe {
+  transform: scale(2.35);
+  transform-origin: 50% 48%;
+}
+
+.video-reviews__frame--landscape:hover iframe,
+.video-reviews__frame--landscape:focus-within iframe {
+  transform: scale(2.2);
+  transform-origin: 50% 48%;
+}
+
 .video-reviews__caption {
   margin: 12px 0 0;
   color: var(--color-text);
