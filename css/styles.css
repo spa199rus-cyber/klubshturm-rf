@@ -5004,6 +5004,53 @@ body.hall-lightbox-open {
     padding: 8px 6px 4px;
     font-size: 0.75rem;
   }
+
+  .video-reviews .swipe-carousel [data-swipe-track],
+  .video-reviews .swipe-carousel [data-swipe-track].is-compact-grid {
+    display: flex;
+    grid-template-columns: none;
+    gap: 12px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    padding: 2px 18px 8px 0;
+  }
+
+  .video-reviews .video-reviews__track[data-swipe-track] .video-reviews__card,
+  .video-reviews .video-reviews__track[data-swipe-track] .video-review-card {
+    flex: 0 0 68vw;
+    width: 68vw;
+    max-width: 68vw;
+    min-width: 0;
+    padding: 0;
+    scroll-snap-align: start;
+    background: var(--color-surface);
+    border: 1px solid color-mix(in srgb, var(--color-gold) 28%, transparent);
+    border-radius: 16px;
+    overflow: hidden;
+  }
+
+  .video-reviews .video-reviews__track[data-swipe-track] .video-reviews__frame,
+  .video-reviews .video-reviews__track[data-swipe-track] .video-review-player {
+    aspect-ratio: 3 / 4;
+    height: auto !important;
+    border: 0;
+    border-radius: 0;
+  }
+
+  .video-reviews .video-reviews__track[data-swipe-track] .video-reviews__caption {
+    width: 100%;
+    margin: 0;
+    padding: 12px;
+    font-size: 14px;
+    text-align: center;
+  }
+
+  .video-reviews .video-reviews__play {
+    width: 44px;
+    height: 44px;
+  }
 }
 
 @media (max-height: 520px) and (orientation: landscape) {

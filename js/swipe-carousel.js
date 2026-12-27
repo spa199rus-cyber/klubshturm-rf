@@ -9,6 +9,18 @@
     return root.querySelector("[data-swipe-track]") || root;
   }
 
+  function isVideoTrack(track) {
+    return track.classList.contains("video-reviews__track") || track.hasAttribute("data-video-track");
+  }
+
+  function snapItems(track) {
+    var pages = track.querySelectorAll(":scope > .swipe-carousel__page");
+    if (pages.length) {
+      return pages;
+    }
+    return cardNodes(track);
+  }
+
   function cardNodes(track) {
     return Array.prototype.filter.call(track.children, function (node) {
       return node.nodeType === 1 && !node.classList.contains("swipe-carousel__page");
@@ -53,6 +65,9 @@
     if (pages.length) {
       return pages.length;
     }
+    if (isVideoTrack(track)) {
+      return Math.max(cardNodes(track).length, 1);
+    }
     return cardNodes(track).length > PAGE_SIZE ? Math.ceil(cardNodes(track).length / PAGE_SIZE) : 1;
   }
 
@@ -72,15 +87,15 @@
   }
 
   function activeIndex(track) {
-    var pages = track.querySelectorAll(":scope > .swipe-carousel__page");
-    if (!pages.length) {
+    var items = snapItems(track);
+    if (!items.length) {
       return 0;
     }
     var left = track.scrollLeft;
     var best = 0;
     var bestDist = Infinity;
-    Array.prototype.forEach.call(pages, function (page, index) {
-      var dist = Math.abs(page.offsetLeft - left);
+    Array.prototype.forEach.call(items, function (item, index) {
+      var dist = Math.abs(item.offsetLeft - left);
       if (dist < bestDist) {
         bestDist = dist;
         best = index;
@@ -103,12 +118,19 @@
     unwrap(track);
     var cards = cardNodes(track);
     var mobile = isMobile();
-    var scrollable = mobile && cards.length > PAGE_SIZE;
+    var videoTrack = isVideoTrack(track);
+    var scrollable = mobile && (videoTrack ? cards.length > 1 : cards.length > PAGE_SIZE);
 
     root.classList.toggle("is-scrollable", scrollable);
 
     if (!mobile) {
       renderDots(root, 1);
+      return;
+    }
+
+    if (videoTrack) {
+      renderDots(root, pageCount(track));
+      syncDots(root);
       return;
     }
 
@@ -145,10 +167,10 @@
       if (!dot) {
         return;
       }
-      var pages = track.querySelectorAll(":scope > .swipe-carousel__page");
-      var page = pages[Number(dot.getAttribute("data-swipe-dot"))];
-      if (page) {
-        track.scrollTo({ left: page.offsetLeft, behavior: "smooth" });
+      var items = snapItems(track);
+      var item = items[Number(dot.getAttribute("data-swipe-dot"))];
+      if (item) {
+        track.scrollTo({ left: item.offsetLeft, behavior: "smooth" });
       }
     });
   }
