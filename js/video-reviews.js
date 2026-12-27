@@ -103,6 +103,54 @@ window.SHTURM_VIDEO_REVIEWS = [
     branch: "chertanovo",
     branchLabel: "Чертаново",
     title: "Отзыв ученика • Чертаново"
+  },
+  {
+    oid: "-75955338",
+    clipId: "456240637",
+    url: "https://vkvideo.ru/clip-75955338_456240637",
+    branch: "belyaevo",
+    branchLabel: "Беляево",
+    title: "Живой отзыв • Коньково / Беляево"
+  },
+  {
+    oid: "-75955338",
+    clipId: "456240638",
+    url: "https://vkvideo.ru/clip-75955338_456240638",
+    branch: "belyaevo",
+    branchLabel: "Беляево",
+    title: "Отзыв о тренировках • Коньково / Беляево"
+  },
+  {
+    oid: "-75955338",
+    clipId: "456240639",
+    url: "https://vkvideo.ru/clip-75955338_456240639",
+    branch: "belyaevo",
+    branchLabel: "Беляево",
+    title: "Впечатления о клубе • Коньково / Беляево"
+  },
+  {
+    oid: "-75955338",
+    clipId: "456240640",
+    url: "https://vkvideo.ru/clip-75955338_456240640",
+    branch: "belyaevo",
+    branchLabel: "Беляево",
+    title: "Отзыв ученика • Коньково / Беляево"
+  },
+  {
+    oid: "-75955338",
+    clipId: "456240641",
+    url: "https://vkvideo.ru/clip-75955338_456240641",
+    branch: "belyaevo",
+    branchLabel: "Беляево",
+    title: "Живой отзыв • Коньково / Беляево"
+  },
+  {
+    oid: "-75955338",
+    clipId: "456240642",
+    url: "https://vkvideo.ru/clip-75955338_456240642",
+    branch: "butovo",
+    branchLabel: "Южное Бутово",
+    title: "Живой отзыв • Южное Бутово"
   }
 ];
 
