@@ -1020,3 +1020,21 @@
     });
   });
 })();
+
+(function hideExpiredHolidayBanners() {
+  var banners = document.querySelectorAll("[data-holiday-banner]");
+  if (!banners.length) {
+    return;
+  }
+
+  var now = Date.now();
+  banners.forEach(function (banner) {
+    var expiresAt = Date.parse(banner.getAttribute("data-expires") || "");
+    if (!Number.isFinite(expiresAt) || now < expiresAt) {
+      return;
+    }
+    banner.hidden = true;
+    banner.classList.add("is-expired");
+    banner.setAttribute("aria-hidden", "true");
+  });
+})();
