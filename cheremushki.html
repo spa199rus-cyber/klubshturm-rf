@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700&family=Sofia+Sans+Condensed:wght@700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css?v=20261212c">
+  <link rel="stylesheet" href="css/styles.css?v=20261227">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -161,10 +161,6 @@
       <p class="hero__intro">Общий зал филиала в Ломоносовском районе — на первом этаже дома по ул. Вавилова.</p>
       <div class="hero__content">
         <div class="hero__lead">
-          <p class="hero__badge">
-            <span class="hero__badge-dot" aria-hidden="true"></span>
-            Ломоносовский район • с 2016 года • общий зал
-          </p>
           <h1 class="hero__title">
             <span>Единоборства</span>
             <span>в Черёмушках</span>
@@ -459,7 +455,8 @@
             </div>
           </div>
         </div>
-        <div class="proof__grid proof__grid--branch">
+        <div class="swipe-carousel" data-swipe-carousel>
+        <div class="proof__grid proof__grid--branch" data-swipe-track>
           <article class="proof__card ymaps-review">
             <div class="ymaps-review__top">
               <img class="ymaps-review__avatar" src="images/reviews/avatar-anastasia.webp" alt="" width="48" height="48" loading="lazy" decoding="async">
@@ -481,6 +478,7 @@
               <span class="ymaps-review__source">Яндекс Карты</span>
             </div>
           </article>
+        </div>
         </div>
       </div>
     </section>
@@ -1064,5 +1062,6 @@
 <script src="js/hall-gallery.js?v=20261202c"></script>
 <script src="js/main.js?v=20261206g"></script>
 <script src="js/route-widget.js?v=20261212b"></script>
+<script src="js/swipe-carousel.js?v=20261227"></script>
 </body>
 </html>

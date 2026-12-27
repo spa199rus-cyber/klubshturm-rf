@@ -33,7 +33,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700&family=Sofia+Sans+Condensed:wght@700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css?v=20261223">
+  <link rel="stylesheet" href="css/styles.css?v=20261227">
   <script type="application/ld+json">
 {
     "@context":  "https://schema.org",
@@ -658,14 +658,6 @@
 
       <div class="hero__content">
         <div class="hero__lead">
-          <p class="hero__badge">
-            <span class="hero__badge-dot" aria-hidden="true"></span>
-            С 2014 года
-            <span class="hero__badge-sep" aria-hidden="true">•</span>
-            Взрослые и дети
-            <span class="hero__badge-sep" aria-hidden="true">•</span>
-            5 залов в Москве
-          </p>
           <h1 class="hero__title">
             <span>Ваша сила</span>
             <span>и уверенность в себе</span>
@@ -905,11 +897,11 @@
             <li class="directions__chip" data-groups="kids"><a href="karate.html">Детское каратэ</a></li>
             <li class="directions__chip" data-groups="kids"><a href="deti.html">Детские секции</a></li>
             <li class="directions__chip" data-groups="general kids"><a href="tajskij-boks.html">Тайский бокс</a></li>
-            <li class="directions__chip" data-groups="general kids"><a href="crossfit.html">Силовая выносливость / Кроссфит</a></li>
-            <li class="directions__chip" data-groups="women kids"><a href="dlya-devushek.html">Для девушек</a></li>
-            <li class="directions__chip" data-groups="women kids"><a href="dlya-devushek.html">Бокс женский</a></li>
-            <li class="directions__chip" data-groups="women kids"><a href="dlya-devushek.html">Кикбоксинг женский</a></li>
-            <li class="directions__chip" data-groups="general kids"><a href="grappling.html">Грепплинг / Джиу-джитсу</a></li>
+            <li class="directions__chip" data-groups="general kids"><a href="crossfit.html">Силовая выносливость</a></li>
+            <li class="directions__chip" data-groups="general kids"><a href="crossfit.html">Кроссфит</a></li>
+            <li class="directions__chip" data-groups="women kids"><a href="dlya-devushek.html">Группы для девушек</a></li>
+            <li class="directions__chip" data-groups="general kids"><a href="grappling.html">Грепплинг</a></li>
+            <li class="directions__chip" data-groups="general kids"><a href="grappling.html">Джиу-джитсу</a></li>
             <li class="directions__chip" data-groups="general kids"><a href="boevoe-sambo.html">Боевое самбо</a></li>
             <li class="directions__chip" data-groups="general kids"><a href="samooborona.html">Самооборона</a></li>
             <li class="directions__chip" data-groups="general kids"><a href="krav-maga.html">Крав-мага</a></li>
@@ -1200,7 +1192,7 @@
           </div>
           <div class="gyms__card-body">
             <p class="gyms__badge">Общий зал</p>
-            <h3>Черёмушки (Ломоносовский)</h3>
+            <h3>Ломоносовский</h3>
             <p class="gyms__meta"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z"/><path d="m14.5 12.5 2-2"/><path d="m11.5 9.5 2-2"/><path d="m8.5 6.5 2-2"/><path d="m17.5 15.5 2-2"/></svg><span>300 м² • с 2016 года</span></p>
             <p class="gyms__place"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span>ул. Вавилова, д. 81, корп. 1 (1 этаж)</span></p>
             <button class="btn-cta btn-cta--line" type="button" data-schedule="2">
@@ -1310,19 +1302,25 @@
           </div>
         </article>
         <div class="route-widget" data-route-widget data-halls="belyaevo-adult belyaevo-kids cheremushki butovo chertanovo" data-hall="belyaevo-adult">
-          <div class="route-widget__halls" role="group" aria-label="Зал"></div>
-          <div class="route-widget__modes" role="group" aria-label="Способ пути">
-            <button class="route-widget__mode" type="button" data-route-mode="auto" aria-pressed="false">На машине</button>
-            <button class="route-widget__mode" type="button" data-route-mode="mt" aria-pressed="false">Общественным транспортом</button>
-            <button class="route-widget__mode is-active" type="button" data-route-mode="pd" aria-pressed="true">Пешком</button>
+          <div class="route-widget__halls-block">
+            <div class="route-widget__halls" role="group" aria-label="Выбор зала"></div>
           </div>
-          <div class="route-widget__origin">
-            <button class="route-widget__origin-btn is-active" type="button" data-route-from="metro" aria-pressed="true">От метро</button>
-            <button class="route-widget__origin-btn" type="button" data-route-from="geo" aria-pressed="false">От моего местоположения</button>
-          </div>
-          <p class="route-widget__time" data-route-time>Пешком от метро «Беляево» до ул. Миклухо-Маклая, д. 18, корп. 3. Время в минутах — на маршруте.</p>
-          <div class="route-widget__map">
-            <iframe class="gyms__map route-widget__frame" data-route-frame title="Маршрут до зала: Беляево, взрослый, пешком" loading="lazy"></iframe>
+          <div class="route-widget__map-card">
+            <div class="route-widget__controls" role="group" aria-label="Управление маршрутом">
+              <div class="route-widget__modes" role="group" aria-label="Способ пути">
+                <button class="route-widget__mode" type="button" data-route-mode="auto" aria-pressed="false">На машине</button>
+                <button class="route-widget__mode" type="button" data-route-mode="mt" aria-pressed="false">Общественным транспортом</button>
+                <button class="route-widget__mode is-active" type="button" data-route-mode="pd" aria-pressed="true">Пешком</button>
+              </div>
+              <div class="route-widget__origin">
+                <button class="route-widget__origin-btn is-active" type="button" data-route-from="metro" aria-pressed="true">От метро</button>
+                <button class="route-widget__origin-btn" type="button" data-route-from="geo" aria-pressed="false">От моего местоположения</button>
+              </div>
+            </div>
+            <p class="route-widget__time" data-route-time>Пешком от метро «Беляево» до ул. Миклухо-Маклая, д. 18, корп. 3. Время в минутах — на маршруте.</p>
+            <div class="route-widget__map">
+              <iframe class="gyms__map route-widget__frame" data-route-frame title="Маршрут до зала: Беляево, взрослый, пешком" loading="lazy"></iframe>
+            </div>
           </div>
         </div>
         <iframe id="listok-schedule-frame" title="Расписание выбранного филиала" style="width:100%; min-height:680px; border:0; border-radius:12px; background:#ffffff;"></iframe>
@@ -1332,7 +1330,8 @@
     <section class="trainers" id="trainers" aria-labelledby="trainers-title">
       <div class="trainers__inner">
         <h2 class="trainers__title" id="trainers-title">Тренерский состав и стандарты клуба</h2>
-        <div class="trainers__grid">
+        <div class="swipe-carousel" data-swipe-carousel>
+        <div class="trainers__grid" data-swipe-track>
           <article class="trainers__card">
             <div class="trainers__photo">
               <img src="assets/trainer-musin.webp" alt="Мусин Никита" loading="lazy" decoding="async">
@@ -1353,7 +1352,7 @@
               <img src="assets/trainer-sysoev.webp" alt="Сысоев Николай" loading="lazy" decoding="async">
             </div>
             <h3>Сысоев Николай</h3>
-            <p class="trainers__place">Черёмушки (ул. Вавилова, д. 81, корп. 1)</p>
+            <p class="trainers__place">Ломоносовский (ул. Вавилова, д. 81, корп. 1)</p>
             <p class="trainers__rank">Эксперт по крав-мага, уровень Master. Старший инструктор.<br>Прикладная самооборона для взрослых с любой подготовкой.<br>Техника на естественных рефлексах, без акробатической базы.</p>
             <div class="trainers__bio" id="trainer-sysoev">
               <div class="trainers__bio-inner">
@@ -1394,6 +1393,7 @@
             <button class="btn-cta btn-cta--line trainers__more" type="button" aria-expanded="false" aria-controls="trainer-surina">Подробнее о тренере</button>
           </article>
         </div>
+        </div>
         <div class="trainers__standards">
           <article class="trainers__standard">
             <h3>Тренерский состав от КМС и выше</h3>
@@ -1423,7 +1423,8 @@
             </div>
           </div>
         </div>
-        <div class="proof__grid">
+        <div class="swipe-carousel" data-swipe-carousel>
+        <div class="proof__grid" data-swipe-track>
           <article class="proof__card ymaps-review">
             <div class="ymaps-review__top">
               <img class="ymaps-review__avatar" src="images/reviews/avatar-diana.webp" alt="" width="48" height="48" loading="lazy" decoding="async">
@@ -1530,6 +1531,7 @@
             </div>
           </article>
         </div>
+        </div>
       </div>
     </section>
 
@@ -1539,7 +1541,9 @@
       <div class="container">
         <h2 class="video-reviews__title" id="video-reviews-title">Живые видеоотзывы учеников</h2>
         <div class="video-reviews__filters" data-video-filters hidden></div>
-        <div class="video-reviews__track video-reviews-grid video-reviews-list" data-video-track></div>
+        <div class="swipe-carousel" data-swipe-carousel>
+          <div class="video-reviews__track video-reviews-grid video-reviews-list" data-video-track data-swipe-track></div>
+        </div>
         <div class="video-reviews__actions">
           <button class="btn-cta video-reviews__cta" type="button" data-open-booking>Записаться на тренировку в ШТУРМ</button>
         </div>
@@ -2221,9 +2225,10 @@
   }
 </script>
 <!-- ==================== КОНЕЦ СЕКЦИИ КОНТАКТЫ И ПОДВАЛ ==================== -->
-<script src="js/video-reviews.js?v=20261223"></script>
+<script src="js/video-reviews.js?v=20261227"></script>
 <script src="js/club-videos.js?v=20261206i"></script>
 <script src="js/main.js?v=20261206i"></script>
-<script src="js/route-widget.js?v=20261209a"></script>
+<script src="js/route-widget.js?v=20261227"></script>
+<script src="js/swipe-carousel.js?v=20261227"></script>
 </body>
 </html>

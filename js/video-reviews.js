@@ -138,6 +138,7 @@ window.SHTURM_VIDEO_REVIEWS = [
     return (
       '<div class="' + frameClass + '">' +
         '<iframe src="' + escapeHtml(src) + '" title="' + escapeHtml(item.title) + '" allow="autoplay; encrypted-media; fullscreen; picture-in-picture; screen-wake-lock;" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>' +
+        '<span class="video-reviews__play" aria-hidden="true"></span>' +
       "</div>"
     );
   }
@@ -172,6 +173,9 @@ window.SHTURM_VIDEO_REVIEWS = [
             return item.branch === activeFilter;
           });
       track.innerHTML = list.map(cardHtml).join("");
+      if (window.ShturmSwipeCarousel) {
+        window.ShturmSwipeCarousel.refresh(section);
+      }
     }
 
     if (filters && mode === "all") {

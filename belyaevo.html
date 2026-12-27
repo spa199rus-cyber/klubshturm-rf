@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700&family=Sofia+Sans+Condensed:wght@700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css?v=20261223">
+  <link rel="stylesheet" href="css/styles.css?v=20261227">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -206,10 +206,6 @@
       <p class="hero__intro">Два зала филиала в Коньково: взрослые группы на Миклухо-Маклая и отдельный детский зал на Профсоюзной.</p>
       <div class="hero__content">
         <div class="hero__lead">
-          <p class="hero__badge">
-            <span class="hero__badge-dot" aria-hidden="true"></span>
-            Коньково • с 2014 года • взрослый и детский залы
-          </p>
           <h1 class="hero__title">
             <span>Единоборства</span>
             <span>у метро «Беляево»</span>
@@ -618,7 +614,8 @@
             </div>
           </div>
         </div>
-        <div class="proof__grid proof__grid--branch">
+        <div class="swipe-carousel" data-swipe-carousel>
+        <div class="proof__grid proof__grid--branch" data-swipe-track>
           <article class="proof__card ymaps-review">
             <div class="ymaps-review__top">
               <img class="ymaps-review__avatar" src="images/reviews/avatar-diana.webp" alt="" width="48" height="48" loading="lazy" decoding="async">
@@ -662,13 +659,16 @@
             </div>
           </article>
         </div>
+        </div>
       </div>
     </section>
 
     <section class="video-reviews" id="video-reviews" data-video-reviews="belyaevo" aria-labelledby="video-reviews-title">
       <div class="container">
         <h2 class="video-reviews__title" id="video-reviews-title">Видеоотзывы о клубе в Беляево</h2>
-        <div class="video-reviews__track video-reviews-grid video-reviews-list" data-video-track></div>
+        <div class="swipe-carousel" data-swipe-carousel>
+          <div class="video-reviews__track video-reviews-grid video-reviews-list" data-video-track data-swipe-track></div>
+        </div>
         <div class="video-reviews__actions">
           <button class="btn-cta video-reviews__cta" type="button" data-open-booking data-hall="Беляево — взрослый зал (ул. Миклухо-Маклая)">Записаться на тренировку в ШТУРМ</button>
         </div>
@@ -1252,8 +1252,9 @@
   })();
 </script>
 <script src="js/hall-gallery.js?v=20261202c"></script>
-<script src="js/video-reviews.js?v=20261223"></script>
+<script src="js/video-reviews.js?v=20261227"></script>
 <script src="js/main.js?v=20261206g"></script>
 <script src="js/route-widget.js?v=20261212b"></script>
+<script src="js/swipe-carousel.js?v=20261227"></script>
 </body>
 </html>
