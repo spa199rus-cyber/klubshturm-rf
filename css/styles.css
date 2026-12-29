@@ -26,6 +26,10 @@
   --gold-35: color-mix(in srgb, var(--color-gold) 35%, transparent);
   --gold-18: color-mix(in srgb, var(--color-gold) 18%, transparent);
   --bronze-50: color-mix(in srgb, var(--color-bronze) 50%, transparent);
+  --glass-gold: color-mix(in srgb, var(--color-gold) 60%, var(--color-gold-light));
+  --glass-gold-22: color-mix(in srgb, var(--glass-gold) 22%, transparent);
+  --glass-gold-35: color-mix(in srgb, var(--glass-gold) 35%, transparent);
+  --glass-gold-72: color-mix(in srgb, var(--glass-gold) 72%, transparent);
 
   --font-sans: "Manrope", "Segoe UI", sans-serif;
   --font-display: "Sofia Sans Condensed", "Arial Narrow", "Segoe UI", sans-serif;
@@ -2784,7 +2788,7 @@ details.faq__item[open] > div {
     display: grid;
     grid-template-columns: 1fr 1.2fr 1.2fr;
     gap: 8px;
-    padding: 10px 12px;
+    padding: 6px 12px;
     border-top: 1px solid rgba(212, 175, 55, 0.35);
     background: rgba(15, 17, 21, 0.96);
     backdrop-filter: blur(10px);
@@ -2796,7 +2800,7 @@ details.faq__item[open] > div {
     justify-content: center;
     box-sizing: border-box;
     width: 100%;
-    min-height: 46px;
+    min-height: 38px;
     padding: 0 0.5rem;
     border: 1px solid var(--bronze-50);
     border-radius: 8px;
@@ -4053,7 +4057,7 @@ body.hall-lightbox-open {
 
   .hero {
     padding-top: 66px;
-    padding-bottom: 76px;
+    padding-bottom: 60px;
   }
 
   .hero__content {
@@ -5222,7 +5226,7 @@ body.hall-lightbox-open {
   }
 
   .hero {
-    padding-bottom: calc(76px + 0.55rem);
+    padding-bottom: calc(60px + 0.55rem);
   }
 }
 
@@ -5568,5 +5572,89 @@ body.hall-lightbox-open {
   .hero-notice {
     font-size: 0.68rem;
     line-height: 1.2;
+  }
+}
+
+.hero--home .hero__content {
+  padding-bottom: clamp(1.5rem, 4.5vh, 3rem);
+}
+
+.hero--home .hero__actions {
+  row-gap: 8px;
+}
+
+.hero--home .hero__actions .btn-cta,
+.hero--home .hero__actions .btn-cta:first-child {
+  height: 40px;
+  min-height: 38px;
+}
+
+.hero--home .btn-cta--glass {
+  border: 1px solid var(--glass-gold-72);
+  background: var(--glass-gold-22);
+  color: var(--color-text);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+
+.hero--home .btn-cta--glass:hover {
+  border-color: var(--color-gold-light);
+  background: var(--glass-gold-35);
+}
+
+.hero--home .btn-cta--glass .btn-cta__mark {
+  width: 28px;
+  height: 28px;
+  flex-basis: 28px;
+  border: 1px solid var(--glass-gold-72);
+  background: var(--glass-gold-22);
+  color: var(--color-text);
+}
+
+@media (max-width: 768px) and (orientation: portrait), (max-width: 768px) and (min-height: 521px) {
+  .hero--home .hero__photo,
+  .hero--hall .hero__photo {
+    -webkit-mask-image: linear-gradient(180deg, var(--color-bg) 72%, transparent 100%);
+    mask-image: linear-gradient(180deg, var(--color-bg) 72%, transparent 100%);
+  }
+}
+
+@media (max-width: 768px) {
+  .hero--home {
+    padding-bottom: 51px;
+  }
+
+  .hero--home .hero__content {
+    padding-bottom: 10px;
+  }
+
+  .hero--home .hero__actions {
+    row-gap: 5px;
+  }
+
+  .hero--home .hero__actions .btn-cta,
+  .hero--home .hero__actions .btn-cta:first-child {
+    height: 38px;
+  }
+
+  .hero--home .btn-cta--glass .btn-cta__mark {
+    width: 26px;
+    height: 26px;
+    flex-basis: 26px;
+  }
+}
+
+@media (max-height: 520px) and (orientation: landscape) {
+  .hero--home .hero__content {
+    padding-bottom: 0.3rem;
+  }
+
+  .hero--home .hero__actions {
+    row-gap: 5px;
+  }
+
+  .hero--home .hero__actions .btn-cta,
+  .hero--home .hero__actions .btn-cta:first-child {
+    height: 38px;
   }
 }
