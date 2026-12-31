@@ -39,6 +39,8 @@
   --gutter: clamp(1.25rem, 3.2vw, 4.25rem);
   --hero-bottom: clamp(1.75rem, 5.5vh, 4.25rem);
   --radius-pill: 999px;
+  --radius-btn: 8px;
+  --btn-h: 38px;
   --radius-mark: 0.55rem;
   --shadow-menu: 0 18px 50px color-mix(in srgb, var(--color-bg) 55%, transparent);
   --card-glow:
@@ -5771,4 +5773,445 @@ body.hall-lightbox-open {
     margin-right: 84px;
     margin-left: 84px;
   }
+}
+
+/* === 2026-12-31: mobile-first density, buttons, carousels, halls === */
+
+.btn-cta,
+.btn-cta--line,
+.quickbar__btn,
+.gyms__tab,
+.directions__tab,
+.video-reviews__filter,
+.fit__option,
+.route-widget__hall,
+.route-widget__mode,
+.route-widget__origin-btn,
+.trainers__more,
+.header__cta,
+.shturm-btn-gold,
+.first-visit__cta,
+.first-path__cta,
+.video-reviews__cta,
+.club-videos__cta,
+.pricing__btn,
+.about__cta,
+.hall-gallery__toggle {
+  box-sizing: border-box;
+  height: var(--btn-h);
+  min-height: var(--btn-h);
+  border-radius: var(--radius-btn);
+}
+
+.header__cta {
+  border-radius: var(--radius-btn);
+}
+
+.first-path__cta,
+.video-reviews__cta,
+.club-videos__cta,
+.gyms__branch-actions .btn-cta {
+  height: auto;
+  min-height: var(--btn-h);
+  white-space: normal;
+  padding-top: 0.3rem;
+  padding-bottom: 0.3rem;
+}
+
+.video-reviews__filter,
+.swipe-carousel__hint,
+.pricing__aside,
+.gyms__badge,
+.fit__progress {
+  border-radius: var(--radius-btn);
+}
+
+.hero-corner__link {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  box-shadow: none;
+}
+
+.hero-corner__link:hover,
+.hero-corner__link:focus-visible {
+  border-color: transparent;
+  background: transparent;
+  box-shadow: none;
+}
+
+.gyms__card {
+  position: relative;
+}
+
+.gyms__card-hit {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.gyms__card .btn-cta,
+.gyms__card [data-schedule] {
+  position: relative;
+  z-index: 2;
+}
+
+.gyms__photo,
+.gyms__photo img {
+  height: 132px;
+}
+
+.gyms__card-body {
+  gap: 0.4rem;
+  padding: 0.7rem 0.75rem 0.8rem;
+}
+
+.gyms__place {
+  align-items: center;
+  width: 100%;
+  font-size: 0.78rem;
+  line-height: 1.2;
+}
+
+.gyms__place span {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.gyms__card h3 {
+  font-size: 1.05rem;
+}
+
+.gyms__tab {
+  height: auto;
+  min-height: var(--btn-h);
+  padding: 0.35rem 0.45rem;
+  font-size: clamp(0.68rem, 2.4vw, 0.88rem);
+  line-height: 1.2;
+  white-space: normal;
+}
+
+.directions__chip,
+.directions__chip a {
+  min-height: 3.15rem;
+}
+
+.directions__chip a {
+  padding: 0.45rem 0.4rem;
+  font-size: 0.82rem;
+  line-height: 1.2;
+}
+
+.fit__options {
+  gap: 8px;
+}
+
+.fit__option {
+  padding: 0 0.55rem;
+  font-size: 0.82rem;
+  line-height: 1.2;
+}
+
+.fit__step[data-step="1"] .fit__options {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.ymaps-review__avatar--initials {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-gold-light);
+  font-size: 0.82rem;
+  font-weight: 700;
+  background: color-mix(in srgb, var(--color-gold) 18%, var(--color-bg));
+}
+
+.schedule-frame-wrap {
+  position: relative;
+  margin-top: 1rem;
+}
+
+.schedule-frame-wrap #listok-schedule-frame {
+  margin-top: 0;
+}
+
+.schedule-frame-wrap:has(.schedule-holiday:not([hidden]):not(.is-expired)) iframe {
+  min-height: 0 !important;
+  height: auto !important;
+  aspect-ratio: 1460 / 972;
+  visibility: hidden;
+}
+
+.schedule-holiday {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 12px;
+  background: var(--color-bg);
+}
+
+.schedule-holiday img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.schedule-holiday[hidden],
+.schedule-holiday.is-expired {
+  display: none !important;
+}
+
+.video-reviews__empty {
+  margin: 0.75rem 0 0;
+  padding: 1rem 0.9rem;
+  border: 1px solid var(--bronze-50);
+  border-radius: 12px;
+  background: var(--color-surface);
+  color: var(--color-text-muted);
+  font-size: 0.92rem;
+  line-height: 1.45;
+}
+
+.tax-download {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0.85rem 0 0;
+  padding: 0 1rem;
+  border: 1px solid var(--color-gold);
+  background: var(--color-gold);
+  color: var(--color-bg);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.peek-carousel {
+  position: relative;
+}
+
+.peek-carousel__hint {
+  display: none;
+  margin: 0.45rem 0 0.4rem auto;
+  color: var(--color-gold-light);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.peek-carousel__dots {
+  display: none;
+  justify-content: center;
+  gap: 7px;
+  margin-top: 0.55rem;
+}
+
+.peek-carousel.is-ready .peek-carousel__hint,
+.peek-carousel.is-ready .peek-carousel__dots {
+  display: flex;
+}
+
+.peek-carousel__dot {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--bronze-50);
+}
+
+.peek-carousel__dot.is-active {
+  background: var(--color-gold);
+}
+
+.about__grid,
+.first-visit__grid,
+.first-path__steps {
+  display: flex;
+  align-items: stretch;
+  gap: 12px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 0;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: 4px;
+}
+
+.about__card,
+.first-visit__card,
+.first-path__step {
+  flex: 0 0 calc(100% - 2.35rem);
+  width: calc(100% - 2.35rem);
+  max-width: calc(100% - 2.35rem);
+  height: auto;
+  align-self: stretch;
+  scroll-snap-align: start;
+}
+
+.first-path__steps::before {
+  display: none;
+}
+
+.first-path__hit {
+  height: 100%;
+}
+
+@media (min-width: 769px) {
+  .about__card,
+  .first-visit__card,
+  .first-path__step {
+    flex-basis: calc(50% - 1.4rem);
+    width: calc(50% - 1.4rem);
+    max-width: calc(50% - 1.4rem);
+  }
+
+  .proof__grid[data-swipe-track] {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1100px) {
+  .about__card,
+  .first-visit__card,
+  .first-path__step {
+    flex-basis: calc(33.333% - 1.2rem);
+    width: calc(33.333% - 1.2rem);
+    max-width: calc(33.333% - 1.2rem);
+  }
+}
+
+@media (max-width: 768px) {
+  .hero-corners {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    justify-content: flex-start;
+    gap: 8px;
+    top: calc(var(--header-h) + 0.1rem);
+    right: 8px;
+    left: auto;
+    bottom: auto;
+    width: auto;
+    height: auto;
+    overflow: visible;
+  }
+
+  .hero-corner,
+  .hero-corner--holiday,
+  .hero-corner--tax,
+  .hero-corner--left,
+  .hero-corner--right {
+    position: relative;
+    top: auto;
+    right: auto;
+    left: auto;
+    width: 120px;
+    height: 120px;
+  }
+
+  .hero--home .hero__intro {
+    top: calc(var(--header-h) + 0.08rem);
+    max-width: calc(100% - 140px);
+    font-size: 0.86rem;
+    line-height: 1.28;
+  }
+
+  .hero--home {
+    padding-bottom: 12px;
+  }
+
+  .about {
+    padding-top: 1.05rem;
+  }
+
+  .proof {
+    padding-bottom: 0.85rem;
+  }
+
+  .video-reviews .container {
+    padding-top: 18px;
+    padding-bottom: 28px;
+  }
+
+  .about,
+  .directions,
+  .fit,
+  .pricing,
+  .gyms,
+  .trainers,
+  .proof,
+  .faq,
+  .first-visit,
+  .first-path {
+    padding-top: 1.15rem;
+    padding-bottom: 1.15rem;
+  }
+
+  .about {
+    padding-top: 1.05rem;
+  }
+
+  .gyms__tabs {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .gyms__photo,
+  .gyms__photo img {
+    height: 118px;
+  }
+
+  .fit__step[data-step="3"] .fit__options {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 385px) {
+  .hero-corners {
+    top: calc(var(--header-h) + 0.08rem);
+  }
+
+  .hero-corner,
+  .hero-corner--holiday,
+  .hero-corner--tax {
+    width: 112px;
+    height: 112px;
+  }
+}
+
+.btn-cta,
+.btn-cta--line,
+.hero__actions .btn-cta,
+.hero__actions .btn-cta:first-child,
+.hero--home .hero__actions .btn-cta,
+.hero--home .hero__actions .btn-cta:first-child,
+.hero--hall .hero__actions .btn-cta,
+.hero--hall .hero__actions .btn-cta:first-child,
+.gyms__tab,
+.directions__tab,
+.video-reviews__filter,
+.fit__option,
+.route-widget__hall,
+.route-widget__mode,
+.route-widget__origin-btn,
+.trainers__more,
+.hall-gallery__toggle,
+.way-map__open,
+.way-map__geo,
+.proof__badge,
+.shturm-btn-gold {
+  height: var(--btn-h);
+  min-height: var(--btn-h);
+  border-radius: var(--radius-btn);
+}
+
+.way-map__open,
+.way-map__geo {
+  border-radius: var(--radius-btn);
 }

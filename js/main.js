@@ -1038,3 +1038,120 @@
     banner.setAttribute("aria-hidden", "true");
   });
 })();
+
+(function scheduleHolidayOverlay() {
+  var overlays = document.querySelectorAll("[data-schedule-holiday]");
+  if (!overlays.length) {
+    return;
+  }
+
+  function hideOverlay(overlay) {
+    overlay.hidden = true;
+    overlay.classList.add("is-expired");
+    overlay.setAttribute("aria-hidden", "true");
+    if (overlay.parentNode) {
+      overlay.parentNode.removeChild(overlay);
+    }
+  }
+
+  overlays.forEach(function (overlay) {
+    var startsAt = Date.parse(overlay.getAttribute("data-starts") || "");
+    var expiresAt = Date.parse(overlay.getAttribute("data-expires") || "");
+    var now = Date.now();
+    var beforeStart = Number.isFinite(startsAt) && now < startsAt;
+    var afterEnd = Number.isFinite(expiresAt) && now >= expiresAt;
+
+    if (beforeStart || afterEnd || !Number.isFinite(expiresAt)) {
+      hideOverlay(overlay);
+      return;
+    }
+
+    window.setTimeout(function () {
+      hideOverlay(overlay);
+    }, Math.max(0, expiresAt - Date.now()));
+  });
+})();
+
+(function initPeekCarousels() {
+  var tracks = document.querySelectorAll(".about__grid, .first-visit__grid, .first-path__steps");
+  if (!tracks.length) {
+    return;
+  }
+
+  function cardsOf(track) {
+    return Array.prototype.filter.call(track.children, function (node) {
+      return node.nodeType === 1;
+    });
+  }
+
+  function activeIndex(track) {
+    var cards = cardsOf(track);
+    var left = track.scrollLeft;
+    var best = 0;
+    var bestDist = Infinity;
+    cards.forEach(function (card, index) {
+      var dist = Math.abs(card.offsetLeft - left);
+      if (dist < bestDist) {
+        bestDist = dist;
+        best = index;
+      }
+    });
+    return best;
+  }
+
+  tracks.forEach(function (track) {
+    if (track.getAttribute("data-peek-bound") === "1") {
+      return;
+    }
+    track.setAttribute("data-peek-bound", "1");
+
+    var wrap = document.createElement("div");
+    wrap.className = "peek-carousel is-ready";
+    track.parentNode.insertBefore(wrap, track);
+    wrap.appendChild(track);
+
+    var hint = document.createElement("p");
+    hint.className = "peek-carousel__hint";
+    hint.textContent = "Листайте вправо →";
+    wrap.insertBefore(hint, track);
+
+    var dots = document.createElement("div");
+    dots.className = "peek-carousel__dots";
+    dots.setAttribute("aria-hidden", "true");
+    wrap.appendChild(dots);
+
+    function renderDots() {
+      var cards = cardsOf(track);
+      dots.innerHTML = "";
+      cards.forEach(function (_, index) {
+        var dot = document.createElement("button");
+        dot.type = "button";
+        dot.className = "peek-carousel__dot" + (index === 0 ? " is-active" : "");
+        dot.setAttribute("data-peek-dot", String(index));
+        dots.appendChild(dot);
+      });
+    }
+
+    function syncDots() {
+      var index = activeIndex(track);
+      dots.querySelectorAll(".peek-carousel__dot").forEach(function (dot, i) {
+        dot.classList.toggle("is-active", i === index);
+      });
+    }
+
+    renderDots();
+    syncDots();
+
+    track.addEventListener("scroll", syncDots, { passive: true });
+    wrap.addEventListener("click", function (event) {
+      var dot = event.target.closest("[data-peek-dot]");
+      if (!dot) {
+        return;
+      }
+      var card = cardsOf(track)[Number(dot.getAttribute("data-peek-dot"))];
+      if (card) {
+        track.scrollTo({ left: card.offsetLeft, behavior: "smooth" });
+      }
+    });
+  });
+})();

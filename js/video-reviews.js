@@ -156,10 +156,10 @@ window.SHTURM_VIDEO_REVIEWS = [
 
 (function () {
   var BRANCHES = [
-    { id: "belyaevo", label: "Беляево" },
-    { id: "chertanovo", label: "Чертаново" },
+    { id: "belyaevo", label: "Беляево / Коньково" },
+    { id: "chertanovo", label: "Чертаново / Зюзино" },
     { id: "butovo", label: "Южное Бутово" },
-    { id: "cheremushki", label: "Черёмушки" }
+    { id: "cheremushki", label: "Вавилова" }
   ];
 
   var reviews = window.SHTURM_VIDEO_REVIEWS || [];
@@ -220,22 +220,27 @@ window.SHTURM_VIDEO_REVIEWS = [
         : items.filter(function (item) {
             return item.branch === activeFilter;
           });
-      track.innerHTML = list.map(cardHtml).join("");
+      if (!list.length) {
+        var emptyLabel = "этом зале";
+        BRANCHES.forEach(function (branch) {
+          if (branch.id === activeFilter) {
+            emptyLabel = branch.label;
+          }
+        });
+        track.innerHTML = '<p class="video-reviews__empty">Видеоотзывы по залу «' + escapeHtml(emptyLabel) + '» скоро появятся.</p>';
+      } else {
+        track.innerHTML = list.map(cardHtml).join("");
+      }
       if (window.ShturmSwipeCarousel) {
         window.ShturmSwipeCarousel.refresh(section);
       }
     }
 
     if (filters && mode === "all") {
-      var present = {};
-      items.forEach(function (item) {
-        present[item.branch] = true;
-      });
       var buttons = [
         '<button type="button" class="video-reviews__filter is-active" data-video-filter="all" aria-pressed="true">Все</button>'
       ];
       BRANCHES.forEach(function (branch) {
-        if (!present[branch.id]) return;
         buttons.push(
           '<button type="button" class="video-reviews__filter" data-video-filter="' +
             branch.id +

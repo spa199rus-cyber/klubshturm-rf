@@ -33,7 +33,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700&family=Sofia+Sans+Condensed:wght@700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css?v=20261229b">
+  <link rel="stylesheet" href="css/styles.css?v=20261231b">
   <script type="application/ld+json">
 {
     "@context":  "https://schema.org",
@@ -655,14 +655,14 @@
       <div class="hero__shade" aria-hidden="true"></div>
 
       <div class="hero-corners">
-        <div class="hero-corner hero-corner--left">
-          <a class="hero-corner__link" href="/nalogovyj-vychet.html" aria-label="Налоговый вычет 13% — подробнее">
-            <img src="./images/logovichet.webp" alt="" width="359" height="366" decoding="async">
-          </a>
-        </div>
-        <div class="hero-corner hero-corner--right" data-holiday-banner data-expires="2027-01-10T00:01:00+03:00">
+        <div class="hero-corner hero-corner--holiday hero-corner--right" data-holiday-banner data-expires="2027-01-10T00:01:00+03:00">
           <a class="hero-corner__link" href="./files/novogodnee-raspisanie-shturm.pdf" target="_blank" rel="noopener" aria-label="Расписание на праздники — открыть PDF">
             <img src="./images/holiday-badge.webp" alt="" width="366" height="306" decoding="async">
+          </a>
+        </div>
+        <div class="hero-corner hero-corner--tax hero-corner--left">
+          <a class="hero-corner__link" href="/nalogovyj-vychet.html" aria-label="Налоговый вычет 13% — подробнее">
+            <img src="./images/logovichet.webp" alt="" width="359" height="366" decoding="async">
           </a>
         </div>
       </div>
@@ -936,9 +936,9 @@
         <div class="fit__step is-active" data-step="1">
           <p class="fit__question">Кто будет заниматься?</p>
           <div class="fit__options">
-            <button class="fit__option" type="button" data-quiz="who" data-value="self">Я сам (взрослый)</button>
+            <button class="fit__option" type="button" data-quiz="who" data-value="self">Взрослый</button>
             <button class="fit__option" type="button" data-quiz="who" data-value="child">Ребёнок</button>
-            <button class="fit__option" type="button" data-quiz="who" data-value="pair">Вдвоём (пара / с другом)</button>
+            <button class="fit__option" type="button" data-quiz="who" data-value="pair">Вдвоём</button>
           </div>
         </div>
         <div class="fit__step" data-step="2" hidden>
@@ -954,9 +954,9 @@
           <p class="fit__question">Удобный район Москвы?</p>
           <div class="fit__options">
             <button class="fit__option" type="button" data-quiz="area" data-value="belyaevo">Беляево / Коньково</button>
-            <button class="fit__option" type="button" data-quiz="area" data-value="cheremushki">Черёмушки (Вавилова)</button>
+            <button class="fit__option" type="button" data-quiz="area" data-value="cheremushki">Вавилова</button>
             <button class="fit__option" type="button" data-quiz="area" data-value="butovo">Южное Бутово</button>
-            <button class="fit__option" type="button" data-quiz="area" data-value="chertanovo">Чертаново</button>
+            <button class="fit__option" type="button" data-quiz="area" data-value="chertanovo">Чертаново / Зюзино</button>
           </div>
         </div>
         <article class="fit__result" hidden>
@@ -1085,9 +1085,8 @@
           <p class="pricing__kicker"><span class="pricing__dot" aria-hidden="true"></span>Форматы и цены</p>
           <h2 class="pricing__title">Выберите удобный формат тренировок</h2>
         </div>
-        <p class="pricing__aside">Для взрослых и детей • Без навязанных годовых контрактов</p>
+        <p class="pricing__aside">Для взрослых и детей</p>
       </div>
-      <p class="pricing__note">Без «бесплатных» пробных уроков и навязчивых звонков менеджеров. Основной формат — абонемент на регулярные тренировки; разовое занятие оставляем только как опцию один раз посмотреть зал.</p>
       <div class="pricing-grid">
         <article class="pricing__card">
           <h3>Разовое занятие в группе</h3>
@@ -1147,14 +1146,14 @@
       </div>
       <div class="gyms__grid">
         <article class="gyms__card">
+          <a class="gyms__card-hit" href="belyaevo.html" aria-label="Открыть страницу зала Беляево / Коньково, взрослый зал"></a>
           <div class="gyms__photo">
             <img src="images/halls/belyaevo-adult-zal-4.webp" alt="Беляево, взрослый зал" loading="lazy" decoding="async" onerror="this.closest('.gyms__photo').classList.add('is-fallback')">
             <span class="gyms__photo-name">belyaevo-adult-zal-4.webp</span>
           </div>
           <div class="gyms__card-body">
             <p class="gyms__badge">Взрослый зал</p>
-            <h3>Беляево (Коньково)</h3>
-            <p class="gyms__meta"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z"/><path d="m14.5 12.5 2-2"/><path d="m11.5 9.5 2-2"/><path d="m8.5 6.5 2-2"/><path d="m17.5 15.5 2-2"/></svg><span>330 м² • с 2014 года</span></p>
+            <h3>Беляево / Коньково</h3>
             <p class="gyms__place"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span>ул. Миклухо-Маклая, д. 18, корп. 3 (-2 этаж)</span></p>
             <button class="btn-cta btn-cta--line" type="button" data-schedule="0">
               <span>Смотреть расписание</span>
@@ -1173,14 +1172,14 @@
           </div>
         </article>
         <article class="gyms__card">
+          <a class="gyms__card-hit" href="belyaevo.html" aria-label="Открыть страницу зала Беляево / Коньково, детский зал"></a>
           <div class="gyms__photo">
             <img src="images/halls/belyaevo-kids-zal-4.webp" alt="Беляево, детский зал" loading="lazy" decoding="async" onerror="this.closest('.gyms__photo').classList.add('is-fallback')">
             <span class="gyms__photo-name">belyaevo-kids-zal-4.webp</span>
           </div>
           <div class="gyms__card-body">
             <p class="gyms__badge gyms__badge--gold">Отдельный детский зал</p>
-            <h3>Беляево (Коньково)</h3>
-            <p class="gyms__meta"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z"/><path d="m14.5 12.5 2-2"/><path d="m11.5 9.5 2-2"/><path d="m8.5 6.5 2-2"/><path d="m17.5 15.5 2-2"/></svg><span>120 м² • с 2014 года</span></p>
+            <h3>Беляево / Коньково</h3>
             <p class="gyms__place"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span>ул. Профсоюзная, д. 112 (3 этаж)</span></p>
             <button class="btn-cta btn-cta--line" type="button" data-schedule="0">
               <span>Смотреть расписание</span>
@@ -1199,14 +1198,14 @@
           </div>
         </article>
         <article class="gyms__card">
+          <a class="gyms__card-hit" href="cheremushki.html" aria-label="Открыть страницу зала Вавилова"></a>
           <div class="gyms__photo">
-            <img src="images/halls/cheremushki-zal-2.webp" alt="Черёмушки, общий зал" loading="lazy" decoding="async" onerror="this.closest('.gyms__photo').classList.add('is-fallback')">
+            <img src="images/halls/cheremushki-zal-2.webp" alt="Вавилова, общий зал" loading="lazy" decoding="async" onerror="this.closest('.gyms__photo').classList.add('is-fallback')">
             <span class="gyms__photo-name">cheremushki-zal-2.webp</span>
           </div>
           <div class="gyms__card-body">
             <p class="gyms__badge">Общий зал</p>
-            <h3>Ломоносовский</h3>
-            <p class="gyms__meta"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z"/><path d="m14.5 12.5 2-2"/><path d="m11.5 9.5 2-2"/><path d="m8.5 6.5 2-2"/><path d="m17.5 15.5 2-2"/></svg><span>300 м² • с 2016 года</span></p>
+            <h3>Вавилова</h3>
             <p class="gyms__place"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span>ул. Вавилова, д. 81, корп. 1 (1 этаж)</span></p>
             <button class="btn-cta btn-cta--line" type="button" data-schedule="2">
               <span>Смотреть расписание</span>
@@ -1225,6 +1224,7 @@
           </div>
         </article>
         <article class="gyms__card">
+          <a class="gyms__card-hit" href="butovo.html" aria-label="Открыть страницу зала Южное Бутово"></a>
           <div class="gyms__photo">
             <img src="images/halls/butovo-zal-3.webp" alt="Южное Бутово, общий зал" loading="lazy" decoding="async" onerror="this.closest('.gyms__photo').classList.add('is-fallback')">
             <span class="gyms__photo-name">butovo-zal-3.webp</span>
@@ -1232,7 +1232,6 @@
           <div class="gyms__card-body">
             <p class="gyms__badge">Общий зал</p>
             <h3>Южное Бутово</h3>
-            <p class="gyms__meta"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z"/><path d="m14.5 12.5 2-2"/><path d="m11.5 9.5 2-2"/><path d="m8.5 6.5 2-2"/><path d="m17.5 15.5 2-2"/></svg><span>~300 м² • с 2019 года</span></p>
             <p class="gyms__place"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span>ул. Скобелевская, д. 22 (3 этаж)</span></p>
             <button class="btn-cta btn-cta--line" type="button" data-schedule="3">
               <span>Смотреть расписание</span>
@@ -1251,14 +1250,14 @@
           </div>
         </article>
         <article class="gyms__card">
+          <a class="gyms__card-hit" href="chertanovo.html" aria-label="Открыть страницу зала Чертаново / Зюзино"></a>
           <div class="gyms__photo">
             <img src="images/halls/chertanovo-zal-3.webp" alt="Чертаново, общий зал" loading="lazy" decoding="async" onerror="this.closest('.gyms__photo').classList.add('is-fallback')">
             <span class="gyms__photo-name">chertanovo-zal-3.webp</span>
           </div>
           <div class="gyms__card-body">
             <p class="gyms__badge">Общий зал</p>
-            <h3>Чертаново (Зюзино)</h3>
-            <p class="gyms__meta"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z"/><path d="m14.5 12.5 2-2"/><path d="m11.5 9.5 2-2"/><path d="m8.5 6.5 2-2"/><path d="m17.5 15.5 2-2"/></svg><span>~400 м² • с 2021 года</span></p>
+            <h3>Чертаново / Зюзино</h3>
             <p class="gyms__place"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span>ул. Азовская, д. 32 (4 этаж)</span></p>
             <button class="btn-cta btn-cta--line" type="button" data-schedule="4">
               <span>Смотреть расписание</span>
@@ -1281,9 +1280,9 @@
         <h2 class="gyms__route-title">Расписание и как добраться</h2>
         <div class="gyms__tabs" role="group" aria-label="Филиал">
           <button class="gyms__tab is-active" type="button" data-office="0" aria-pressed="true">Беляево / Коньково</button>
-          <button class="gyms__tab" type="button" data-office="2" aria-pressed="false">Черёмушки</button>
+          <button class="gyms__tab" type="button" data-office="2" aria-pressed="false">Черёмушки / Профсоюзная / Ломоносовский</button>
           <button class="gyms__tab" type="button" data-office="3" aria-pressed="false">Южное Бутово</button>
-          <button class="gyms__tab" type="button" data-office="4" aria-pressed="false">Чертаново</button>
+          <button class="gyms__tab" type="button" data-office="4" aria-pressed="false">Чертаново / Зюзино</button>
         </div>
         <article class="gyms__branch is-active" data-office-panel="0">
           <h3>Беляево / Коньково</h3>
@@ -1294,7 +1293,7 @@
           </div>
         </article>
         <article class="gyms__branch" data-office-panel="2" hidden>
-          <h3>Черёмушки</h3>
+          <h3>Черёмушки / Профсоюзная / Ломоносовский</h3>
           <p>ул. Вавилова, д. 81, корп. 1. Метро «Профсоюзная», «Новые Черёмушки» или «Университет».</p>
           <div class="gyms__branch-actions">
             <button class="btn-cta" type="button" data-open-booking data-hall="Черёмушки (ул. Вавилова, 81к1)">Записаться в этот зал</button>
@@ -1308,7 +1307,7 @@
           </div>
         </article>
         <article class="gyms__branch" data-office-panel="4" hidden>
-          <h3>Чертаново</h3>
+          <h3>Чертаново / Зюзино</h3>
           <p>ул. Азовская, д. 32. Метро «Чертановская», «Севастопольская» или «Каховская».</p>
           <div class="gyms__branch-actions">
             <button class="btn-cta" type="button" data-open-booking data-hall="Чертаново (ул. Азовская, 32)">Записаться в этот зал</button>
@@ -1336,7 +1335,12 @@
             </div>
           </div>
         </div>
-        <iframe id="listok-schedule-frame" title="Расписание выбранного филиала" style="width:100%; min-height:680px; border:0; border-radius:12px; background:#ffffff;"></iframe>
+        <div class="schedule-frame-wrap">
+          <iframe id="listok-schedule-frame" title="Расписание выбранного филиала" style="width:100%; min-height:680px; border:0; border-radius:12px; background:#ffffff;"></iframe>
+          <div class="schedule-holiday" data-schedule-holiday data-starts="2026-12-31T00:00:00+03:00" data-expires="2027-01-04T00:01:00+03:00">
+            <img src="images/holiday-closed.webp" alt="Клуб не работает с 31 декабря 2026 по 3 января 2027. Первый рабочий день — 4 января." width="1536" height="1024" loading="lazy" decoding="async">
+          </div>
+        </div>
       </div>
     </section>
 
@@ -1540,6 +1544,28 @@
             </div>
             <div class="ymaps-review__footer">
               <span class="ymaps-review__branch">Скобелевская</span>
+              <span class="ymaps-review__source">Яндекс Карты</span>
+            </div>
+          </article>
+          <!-- TODO перед деплоем: сверить текст и имя 6-го отзыва с актуальной карточкой клуба на Яндекс Картах. -->
+          <article class="proof__card ymaps-review">
+            <div class="ymaps-review__top">
+              <span class="ymaps-review__avatar ymaps-review__avatar--initials" aria-hidden="true">ГЗ</span>
+              <div class="ymaps-review__info">
+                <span class="ymaps-review__name">Глеб Зубов</span>
+                <span class="ymaps-review__date">19 декабря 2025</span>
+              </div>
+            </div>
+            <p class="ymaps-review__stars" aria-label="Оценка 5 из 5">★★★★★</p>
+            <div class="ymaps-review__content">
+              <div class="ymaps-review__text-wrap">
+                <p class="ymaps-review__text">Замечательное место. Чисто, опрятно. Знаком с тренерами Никитой и Максимом, оба отличные. Начал ходить сюда на ММА, чтобы голова была здорова от всяких дурных мыслей, и занятия в этом клубе отлично помогают. Если решили начать заниматься — не откладывайте. Больше времени в жизни, чем сейчас, никогда не будет</p>
+              </div>
+              <button type="button" class="ymaps-review__toggle" aria-expanded="false">Читать полностью</button>
+              <a class="ymaps-review__maps-link" href="https://yandex.ru/maps/org/klub_yedinoborstv_shturm/151492105598/reviews/" target="_blank" rel="noopener noreferrer">Открыть отзыв на Яндекс Картах</a>
+            </div>
+            <div class="ymaps-review__footer">
+              <span class="ymaps-review__branch">Миклухо-Маклая</span>
               <span class="ymaps-review__source">Яндекс Карты</span>
             </div>
           </article>
@@ -2239,10 +2265,10 @@
   }
 </script>
 <!-- ==================== КОНЕЦ СЕКЦИИ КОНТАКТЫ И ПОДВАЛ ==================== -->
-<script src="js/video-reviews.js?v=20261227b"></script>
+<script src="js/video-reviews.js?v=20261231b"></script>
 <script src="js/club-videos.js?v=20261206i"></script>
-<script src="js/main.js?v=20261228c"></script>
-<script src="js/route-widget.js?v=20261227"></script>
+<script src="js/main.js?v=20261231b"></script>
+<script src="js/route-widget.js?v=20261231b"></script>
 <script src="js/swipe-carousel.js?v=20261227b"></script>
 </body>
 </html>
