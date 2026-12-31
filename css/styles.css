@@ -5943,36 +5943,6 @@ body.hall-lightbox-open {
   margin-top: 0;
 }
 
-.schedule-frame-wrap:has(.schedule-holiday:not([hidden]):not(.is-expired)) iframe {
-  min-height: 0 !important;
-  height: auto !important;
-  aspect-ratio: 1460 / 972;
-  visibility: hidden;
-}
-
-.schedule-holiday {
-  position: absolute;
-  inset: 0;
-  z-index: 3;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-  border-radius: 12px;
-  background: var(--color-bg);
-}
-
-.schedule-holiday img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-}
-
-.schedule-holiday[hidden],
-.schedule-holiday.is-expired {
-  display: none !important;
-}
-
 .video-reviews__empty {
   margin: 0.75rem 0 0;
   padding: 1rem 0.9rem;
@@ -6377,4 +6347,91 @@ body.hall-lightbox-open {
 
 .tax-article .sport-title[id] {
   scroll-margin-top: calc(var(--header-h) + 0.6rem);
+}
+
+/* === 2026-12-31d: desktop hero badges, schedule restore, tighter gaps === */
+
+.gyms__card h3 {
+  white-space: normal;
+  overflow-wrap: break-word;
+}
+
+.directions__chip,
+.directions__chip a {
+  min-height: 2.55rem;
+}
+
+.directions__chip a {
+  padding: 0.32rem 0.38rem;
+}
+
+.peek-carousel:not(.is-scrollable) .peek-carousel__hint,
+.peek-carousel:not(.is-scrollable) .peek-carousel__dots {
+  display: none;
+}
+
+.about__card,
+.first-visit__card,
+.first-path__step,
+.first-path__hit {
+  height: 100%;
+}
+
+@media (min-width: 769px) {
+  .hero--home .hero__intro {
+    top: calc(var(--header-h) + 0.7rem);
+  }
+
+  .hero--home .hero__content {
+    padding-bottom: clamp(0.9rem, 2.4vh, 1.4rem);
+  }
+
+  .about {
+    padding-top: clamp(1.15rem, 2vw, 1.7rem);
+  }
+
+  .proof {
+    padding-bottom: clamp(0.9rem, 1.6vw, 1.25rem);
+  }
+
+  .video-reviews .container {
+    padding-top: 18px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .hero-corners {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    justify-content: flex-start;
+    gap: clamp(10px, 1.2vw, 16px);
+    top: calc(var(--header-h) + 0.7rem);
+    right: clamp(16px, 2.2vw, 36px);
+    left: auto;
+    bottom: auto;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    z-index: 6;
+  }
+
+  .hero-corner,
+  .hero-corner--holiday,
+  .hero-corner--tax,
+  .hero-corner--left,
+  .hero-corner--right {
+    position: relative;
+    top: auto;
+    right: auto;
+    left: auto;
+    width: clamp(118px, 11.4vw, 164px);
+    height: clamp(118px, 11.4vw, 164px);
+    max-width: 164px;
+    z-index: 6;
+  }
+
+  .hero--home .hero__intro {
+    max-width: min(360px, calc(100% - 220px));
+  }
 }

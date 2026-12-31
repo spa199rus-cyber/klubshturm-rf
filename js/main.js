@@ -1039,39 +1039,6 @@
   });
 })();
 
-(function scheduleHolidayOverlay() {
-  var overlays = document.querySelectorAll("[data-schedule-holiday]");
-  if (!overlays.length) {
-    return;
-  }
-
-  function hideOverlay(overlay) {
-    overlay.hidden = true;
-    overlay.classList.add("is-expired");
-    overlay.setAttribute("aria-hidden", "true");
-    if (overlay.parentNode) {
-      overlay.parentNode.removeChild(overlay);
-    }
-  }
-
-  overlays.forEach(function (overlay) {
-    var startsAt = Date.parse(overlay.getAttribute("data-starts") || "");
-    var expiresAt = Date.parse(overlay.getAttribute("data-expires") || "");
-    var now = Date.now();
-    var beforeStart = Number.isFinite(startsAt) && now < startsAt;
-    var afterEnd = Number.isFinite(expiresAt) && now >= expiresAt;
-
-    if (beforeStart || afterEnd || !Number.isFinite(expiresAt)) {
-      hideOverlay(overlay);
-      return;
-    }
-
-    window.setTimeout(function () {
-      hideOverlay(overlay);
-    }, Math.max(0, expiresAt - Date.now()));
-  });
-})();
-
 (function initPeekCarousels() {
   var tracks = document.querySelectorAll(".about__grid, .first-visit__grid, .first-path__steps");
   if (!tracks.length) {
@@ -1132,6 +1099,25 @@
       });
     }
 
+    function equalizeCards() {
+      var cards = cardsOf(track);
+      cards.forEach(function (card) {
+        card.style.minHeight = "";
+      });
+      var max = 0;
+      cards.forEach(function (card) {
+        max = Math.max(max, card.offsetHeight);
+      });
+      cards.forEach(function (card) {
+        card.style.minHeight = max + "px";
+      });
+    }
+
+    function syncOverflow() {
+      var canScroll = track.scrollWidth > track.clientWidth + 4;
+      wrap.classList.toggle("is-scrollable", canScroll);
+    }
+
     function syncDots() {
       var index = activeIndex(track);
       dots.querySelectorAll(".peek-carousel__dot").forEach(function (dot, i) {
@@ -1140,7 +1126,13 @@
     }
 
     renderDots();
+    equalizeCards();
+    syncOverflow();
     syncDots();
+    window.addEventListener("resize", function () {
+      equalizeCards();
+      syncOverflow();
+    });
 
     track.addEventListener("scroll", syncDots, { passive: true });
     wrap.addEventListener("click", function (event) {
