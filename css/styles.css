@@ -6435,3 +6435,21 @@ body.hall-lightbox-open {
     max-width: min(360px, calc(100% - 220px));
   }
 }
+
+/* Кадрирование фото: Чертаново / Зюзино и отдельный детский зал */
+.gyms__grid .gyms__photo img[src="images/halls/chertanovo-zal-3.webp"] {
+  object-fit: cover;
+  object-position: 50% 10%;
+}
+
+.gyms__grid .gyms__photo img[src="images/halls/belyaevo-kids-zal-4.webp"] {
+  object-fit: cover;
+  object-position: 50% 15%;
+}
+
+@media (max-width: 480px) {
+  .gyms__grid .gyms__card:has(img[src="images/halls/belyaevo-kids-zal-4.webp"]) .gyms__photo,
+  .gyms__grid .gyms__photo img[src="images/halls/belyaevo-kids-zal-4.webp"] {
+    min-height: 175px;
+  }
+}
